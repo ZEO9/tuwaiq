@@ -1,0 +1,94 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>تثبيت طويق ومزامنة طويق | Enigma2</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#090b0e;color:#f2f3f4;font:17px/1.8 "Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif;--gold:#f2dfa6;--line:#353942;--soft:#bbc0c9}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse 65% 48% at 10% 0,#272522,transparent),linear-gradient(160deg,#14171c,transparent 72%)}
+main{max-width:880px;margin:auto;padding:34px 25px 46px}
+header,footer,.action,.brand,.bar{display:flex;align-items:center;justify-content:space-between;gap:15px}
+header{padding-bottom:19px;border-bottom:1px solid var(--line)}
+.brand{color:var(--gold);font:bold 29px/1.2 Tahoma,Arial,sans-serif}
+.brand small{font:600 10px/1.3 Arial;letter-spacing:.28em;display:block;margin-top:7px}
+.version{font:13px/1.6 ui-monospace,Menlo,monospace;color:var(--soft);text-align:left}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.35;margin:34px 0 12px}
+p{margin:0 0 18px;color:var(--soft)}
+.card{border:1px solid #41434a;background:linear-gradient(130deg,#22252a,#16191d);padding:24px;margin:26px 0;box-shadow:0 24px 52px #0003;border-radius:4px 23px 4px 4px}
+.choices{display:flex;gap:6px;padding:5px;background:#0e1014;border-radius:10px;margin-bottom:16px}
+button,input,textarea{color:inherit;font:inherit}
+button{border:0;background:transparent;border-radius:7px;cursor:pointer;font-weight:bold;line-height:1.4;padding:12px}
+button:focus-visible,textarea:focus,input:focus{outline:2px solid var(--gold);outline-offset:2px}
+.choices button{flex:1;color:#ccd1d9}
+.choices button[aria-pressed=true]{color:var(--gold);background:#34363a;box-shadow:0 1px 3px #0005}
+#copy{background:var(--gold);color:#181715;min-width:162px;display:flex;align-items:center;justify-content:center;gap:9px}
+button:disabled{opacity:.47;cursor:default}
+#help{font-size:16px}
+.options{display:flex;gap:10px 26px;flex-wrap:wrap;font-size:15px;margin:10px 0 18px}
+input[type=checkbox]{accent-color:var(--gold);width:17px;height:17px;vertical-align:middle;margin:0 0 0 6px}
+textarea,input[type=url]{display:block;width:100%;background:#0d1014;border:1px solid #3b4049;border-radius:7px;overflow-wrap:anywhere;padding:15px 17px;font:14px/1.8 ui-monospace,Menlo,Consolas,monospace;color:#e4e8ee;text-align:left;resize:vertical}
+textarea{min-height:124px;white-space:pre-wrap;word-break:break-all}
+input[type=url]{margin:9px 0 16px}
+.action{margin-top:16px}
+#status{font-size:14px;color:#d2d6dd}
+h2{font-size:20px;margin:24px 0 5px;color:var(--gold)}
+ol{padding-right:22px;margin:0 0 28px;color:#d8dce2}
+li{padding:3px 8px}li::marker{color:#c9a24b;font:bold 15px Arial}
+footer{padding-top:19px;border-top:1px solid var(--line);color:#979ca5;font-size:14px;align-items:flex-start}
+footer svg{flex-shrink:0}
+[hidden]{display:none!important}
+@media(max-width:570px){main{padding:22px 15px}.brand{gap:10px;font-size:24px}.brand svg{width:55px}.card{padding:15px}.version{font-size:11px}.options{gap:8px 18px}.action{align-items:stretch;flex-direction:column;gap:9px}textarea{min-height:190px;font-size:13px}.choices button{font-size:16px}}
+</style>
+<main>
+<header>
+<div class="brand"><svg width="73" height="45" viewBox="0 0 122 66" aria-hidden="true"><path fill="#f2dfa6" d="M78 2H97L98 11H65ZM46 24H99L106 28V31H34ZM14 44H108L115 48V51H2Z"/><path fill="#c9a24b" d="M61 14H98L99 21H50ZM30 34H107L108 41H18ZM1 54H117L120 63H1Z"/></svg><span>طـويـق<small dir="ltr">TUWAIQ</small></span></div>
+<div class="version" dir="ltr">ENIGMA2<br>GitHub Releases</div>
+</header>
+<h1>تثبيت طويق ومزامنة طويق</h1>
+<p>انسخ الأمر والصقه في طرفية الرسيفر عبر تِلنت أو SSH. نفس الأمر يثبّت أحدث إصدار معتمد عند تشغيله مجددًا.</p>
+<noscript>فعّل جافاسكربت في المتصفح لتوليد الأمر.</noscript>
+<section class="card">
+<div class="choices" role="group" aria-label="نوع الأمر"><button id="setup" aria-pressed="true">التثبيت</button><button id="check" aria-pressed="false">الفحص فقط</button></div>
+<p id="help"></p>
+<div class="options"><label><input id="lite" type="checkbox">نسخة خفيفة (HD وSD)</label><label><input id="skin" type="checkbox">السكن فقط</label></div>
+<textarea readonly dir="ltr" rows="4" spellcheck="false" id="command" aria-label="الأمر المطلوب نسخه"></textarea>
+<div class="action"><button id="copy" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4Q15 3 14 3H4Q3 3 3 4V14Q3 15 4 15H5"/></svg>نسخ الأمر</button><span id="status" role="status" aria-live="polite"></span></div>
+</section>
+<h2>بعد التركيب</h2>
+<ol><li>اختر <bdi>Tuwaiq</bdi> بدقة قوائم جهازك الحالية، ثم أعد تحميل الواجهة مرة واحدة.</li><li>لإضافة صوتياتك، افتح مزامنة طويق من زر <bdi>AUDIO</bdi> أو الإضافات، ثم اضغط الأصفر لربط الجوال أو الأزرق لاستيراد قائمة.</li></ol>
+<footer><span>المزامنة تحتاج <bdi>Python 3.8+</bdi> وواجهات صوت وفيديو متوافقة. عند عدم توافق الجهاز قد يركّب المثبّت السكن وحده. لا توجد محطات مرفقة.</span><svg width="44" height="18" viewBox="0 0 44 18" aria-hidden="true"><path d="M22 2H44M11 9H44M0 16H44" stroke="#c9a24b" stroke-width="2"/></svg></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const stable="(f=$(mktemp /tmp/tq.XXXXXX)||exit 1;trap 'rm -f \"$f\"' 0;u=https://raw.githubusercontent.com/ZEO9/tuwaiq/main/start;(curl -qfsSL -o \"$f\" \"$u\" 2>/dev/null||wget -qO \"$f\" \"$u\")&&echo \"9632f0828890130157b5a5edb7561f48a0e1ece120dcd1a472c735c6e6f10877  $f\"|sha256sum -c -&&sh \"$f\"";
+let checking=false;
+function update(){
+  const skin=el("skin").checked;
+  const args=(checking?" --check":"")+(el("lite").checked?" --lite":"")+(skin?" --skin-only":"");
+  el("setup").setAttribute("aria-pressed",String(!checking));
+  el("check").setAttribute("aria-pressed",String(checking));
+  el("help").textContent=checking?"يفحص توافق الجهاز من دون تثبيت أو تغيير القناة. حجم أرشيف الفحص نحو 125 كيلوبايت.":skin?"يركّب السكن وحده دون محرك المزامنة.":"يفحص الجهاز ويثبّت طويق والمزامنة عند توافق العتاد، ويجلب المتطلبات المتاحة من مستودعات الصورة.";
+  el("command").value=stable+args+")";
+  el("copy").disabled=false;
+  el("status").textContent="يتطلب OpenSSL للتحقق من توقيع الناشر قبل تنزيل المثبّت.";
+}
+el("setup").onclick=()=>{checking=false;update()};
+el("check").onclick=()=>{checking=true;update()};
+for(const id of ["lite","skin"])el(id).oninput=update;
+el("copy").onclick=async()=>{
+  const box=el("command");
+  if(!box.value)return;
+  let copied=false;
+  try{await navigator.clipboard.writeText(box.value);copied=true}catch(_){
+    box.focus();box.select();box.setSelectionRange(0,box.value.length);
+    try{copied=document.execCommand("copy")}catch(_){}
+  }
+  el("status").textContent=copied?"تم النسخ. الصق الأمر في طرفية الرسيفر.":"الأمر محدد الآن. انسخه من جهازك.";
+};
+update();
+</script>
+</html>
