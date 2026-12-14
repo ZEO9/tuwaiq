@@ -64,14 +64,14 @@ footer svg{flex-shrink:0}
 <script>
 "use strict";
 const el=id=>document.getElementById(id);
-const stable="(f=$(mktemp /tmp/tq.XXXXXX)||exit 1;trap 'rm -f \"$f\"' 0;u=https://raw.githubusercontent.com/ZEO9/tuwaiq/main/start;(curl -qfsSL -o \"$f\" \"$u\" 2>/dev/null||wget -qO \"$f\" \"$u\")&&echo \"9632f0828890130157b5a5edb7561f48a0e1ece120dcd1a472c735c6e6f10877  $f\"|sha256sum -c -&&sh \"$f\"";
+const stable="(u=https://raw.githubusercontent.com/ZEO9/tuwaiq/main/start;f=$(mktemp)&&trap 'rm -f \"$f\"' 0&&(curl -qfsSL \"$u\">\"$f\"||wget -qO \"$f\" \"$u\")&&echo \"9632f0828890130157b5a5edb7561f48a0e1ece120dcd1a472c735c6e6f10877  $f\"|sha256sum -c -&&sh \"$f\"";
 let checking=false;
 function update(){
   const skin=el("skin").checked;
   const args=(checking?" --check":"")+(el("lite").checked?" --lite":"")+(skin?" --skin-only":"");
   el("setup").setAttribute("aria-pressed",String(!checking));
   el("check").setAttribute("aria-pressed",String(checking));
-  el("help").textContent=checking?"يفحص توافق الجهاز من دون تثبيت أو تغيير القناة. حجم أرشيف الفحص نحو 133 كيلوبايت.":skin?"يركّب السكن وحده دون محرك المزامنة.":"يفحص الجهاز ويثبّت طويق والمزامنة عند توافق العتاد، ويجلب المتطلبات المتاحة من مستودعات الصورة.";
+  el("help").textContent=checking?"يفحص توافق الجهاز من دون تثبيت أو تغيير القناة. حجم أرشيف الفحص نحو 160 كيلوبايت.":skin?"يركّب السكن وحده دون محرك المزامنة.":"يفحص الجهاز ويثبّت طويق والمزامنة عند توافق العتاد، ويجلب المتطلبات المتاحة من مستودعات الصورة.";
   el("command").value=stable+args+")";
   el("copy").disabled=false;
   el("status").textContent="يتطلب OpenSSL للتحقق من توقيع الناشر قبل تنزيل المثبّت.";
