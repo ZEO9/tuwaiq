@@ -71,7 +71,7 @@ function update(){
   const args=(checking?" --check":"")+(el("lite").checked?" --lite":"")+(skin?" --skin-only":"");
   el("setup").setAttribute("aria-pressed",String(!checking));
   el("check").setAttribute("aria-pressed",String(checking));
-  el("help").textContent=checking?"يفحص توافق الجهاز من دون تثبيت أو تغيير القناة. حجم أرشيف الفحص نحو 160 كيلوبايت.":skin?"يركّب السكن وحده دون محرك المزامنة.":"يفحص الجهاز ويثبّت طويق والمزامنة عند توافق العتاد، ويجلب المتطلبات المتاحة من مستودعات الصورة.";
+  el("help").textContent=checking?"يفحص توافق الجهاز من دون تثبيت أو تغيير القناة. حجم أرشيف الفحص نحو 162 كيلوبايت.":skin?"يركّب السكن وحده دون محرك المزامنة.":"يفحص الجهاز ويثبّت طويق والمزامنة عند توافق العتاد، ويجلب المتطلبات المتاحة من مستودعات الصورة.";
   el("command").value=stable+args+")";
   el("copy").disabled=false;
   el("status").textContent="يتطلب OpenSSL للتحقق من توقيع الناشر قبل تنزيل المثبّت.";
