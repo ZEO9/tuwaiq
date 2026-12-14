@@ -2,12 +2,14 @@
 
 سكن ومزامنة صوت لأجهزة Enigma2 المتوافقة. بعد التثبيت شغّل `tuwaiq update` عند رغبتك بالتحديث. لا توجد تحديثات في الخلفية أو قوائم صوتية مرفقة.
 
+**[فتح صفحة طويق لنسخ أوامر التثبيت والتحديث والفحص والإزالة](https://zeo9.github.io/tuwaiq/)**
+
 ### التثبيت والتحديث
 
 خذ نسخة احتياطية من إعدادات الصورة واحتفظ بالسكن الحالي. أوقف جلسة المزامنة قبل التحديث. افتح طرفية الرسيفر بحساب الإدارة عبر SSH أو تِلنت على شبكة موثوقة، وانسخ السطر كاملًا من المصدر الموثوق. احتفظ بنسخة منه للتحديثات.
 
 ```sh
-(u=https://raw.githubusercontent.com/ZEO9/tuwaiq/main/start;f=$(mktemp)&&trap 'rm -f "$f"' 0&&(curl -qfsSL "$u">"$f"||wget -qO "$f" "$u")&&echo "9632f0828890130157b5a5edb7561f48a0e1ece120dcd1a472c735c6e6f10877  $f"|sha256sum -c -&&sh "$f")
+(u=https://github.com/ZEO9/tuwaiq/raw/main/start;f=$(mktemp)&&trap 'rm "$f"' 0&&(curl -qfsSL $u>"$f"||wget -qO "$f" $u)&&echo "9632f0828890130157b5a5edb7561f48a0e1ece120dcd1a472c735c6e6f10877  $f"|sha256sum -c -&&sh "$f")
 ```
 
 يحدّد المثبّت صورة الجهاز ونوع الحزمة ومعمارية المعالج. قد ينزّل المتطلبات من مستودعات الصورة. بعد النجاح اختر **Tuwaiq** من قائمة السكنات ثم أعد تحميل الواجهة مرة واحدة. إذا أبلغك المثبّت أنه طلب تشغيل الواجهة، فلا تعد تحميلها مرة أخرى.
@@ -48,7 +50,7 @@
 أرشيف الفحص نحو 162 كيلوبايت. يتراوح حجم حزمة التثبيت بين 14.9 و45.6 ميغابايت حسب الصورة، بخلاف المتطلبات الإضافية.
 
 ```sh
-(u=https://raw.githubusercontent.com/ZEO9/tuwaiq/main/start;f=$(mktemp)&&trap 'rm -f "$f"' 0&&(curl -qfsSL "$u">"$f"||wget -qO "$f" "$u")&&echo "9632f0828890130157b5a5edb7561f48a0e1ece120dcd1a472c735c6e6f10877  $f"|sha256sum -c -&&sh "$f" --check)
+(u=https://github.com/ZEO9/tuwaiq/raw/main/start;f=$(mktemp)&&trap 'rm "$f"' 0&&(curl -qfsSL $u>"$f"||wget -qO "$f" $u)&&echo "9632f0828890130157b5a5edb7561f48a0e1ece120dcd1a472c735c6e6f10877  $f"|sha256sum -c -&&sh "$f" --check)
 ```
 
 يحتاج الأمر إلى OpenSSL للتحقق من توقيع الناشر، واتصال HTTPS مع GitHub وأداة curl أو wget، وأدوات sha256sum وtar وmktemp المعتادة. عند استخدام wget الخاص بـ BusyBox وحده، يلزم Python 3 مع دعم HTTPS لقراءة بيانات الإصدار.
