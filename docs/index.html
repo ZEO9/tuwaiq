@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-TO2MxCiNU0FyEv7G2QOH7gOfDUjU4gQm1xldoA37z+Q='; style-src 'sha256-O6nGw+h1XQhlXJRCbq1MaW0FLZ0xNL0pUWauECbqSQ0='; img-src 'self'; font-src 'self'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-m5LYpKDvQ1zmcA5itzP/RoCqbOY2sBtnftaQEC9r1Ks='; style-src 'sha256-dJyI0R7DAWWy4O92y5h7MyFbU0oBGwPv1L+DXNSQiWg='; img-src 'self'; font-src 'self'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>تثبيت طويق | Tuwaiq لأجهزة Enigma2</title>
 <meta name="description" content="انسخ أوامر تثبيت سكن طويق ومزامنة الصوت على أجهزة Enigma2، وتحديث طويق وفحص ملفاته وإزالته.">
@@ -98,6 +98,7 @@ code span{color:var(--key)}
 .section-title{margin:30px 0 17px;gap:14px;font-size:21px}
 .section-title:after{content:"";height:1px;flex:1;background:var(--hair)}
 .section-title:before{content:"";height:13px;width:14px;transform:skew(-28deg);background:linear-gradient(90deg,var(--deep) 0 18%,transparent 18% 40%,var(--deep) 40% 58%,transparent 58% 80%,var(--key) 80%)}
+.maintenance{margin:-7px 0 17px;font-size:15px}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 article{display:flex;flex-direction:column;padding:22px;background:linear-gradient(120deg,#17191b,#131416);border:1px solid var(--hair);border-radius:16px}
 h3{font-size:22px;gap:11px}
@@ -184,7 +185,7 @@ dialog textarea{display:block;resize:vertical;width:100%;padding:13px;margin:20p
 </header>
 <main class="shell">
   <section class="hero" aria-labelledby="heading">
-    <a class="release" href="https://github.com/ZEO9/tuwaiq/releases/tag/v1.20261216.43"><svg class="icon" aria-hidden="true"><use href="#tag"/></svg> الإصدار <bdi dir="ltr">1.20261216.43</bdi></a>
+    <a class="release" href="https://github.com/ZEO9/tuwaiq/releases/tag/v1.20261217.55"><svg class="icon" aria-hidden="true"><use href="#tag"/></svg> الإصدار <bdi dir="ltr">1.20261217.55</bdi></a>
     <h1 id="heading"><span class="sr">تثبيت طويق</span><svg viewBox="5 -782 4972 1067" aria-hidden="true" focusable="false"><path fill="var(--key)" d="M390 -25V-203C350 -227 290 -265 290 -276C290 -286 339 -287 354 -287C511 -287 603 -170 612 1C547 42 397 82 293 82C172 82 51 44 51 -87C51 -126 61 -181 78 -244H57C35 -182 8 -73 8 20C8 215 128 266 263 266C378 266 499 227 584 168C621 75 638 -6 638 -113C638 -379 534 -451 442 -451C318 -451 253 -322 253 -194C253 -123 273 -53 331 -25ZM599 -605C600 -606 600 -619 599 -620L515 -704L440 -629L365 -704L280 -619V-606L365 -521L440 -596L515 -521ZM331 -25C395 11 491 27 594 27C734 27 885 -2 979 -47C984 -49 998 -56 1002 -58L1049 -184C1064 -224 1071 -265 1070 -306L1093 -362L1005 -487H985L915 -321C957 -288 998 -251 1038 -205C912 -181 787 -157 658 -157C548 -157 445 -171 390 -203H331ZM1065 170C1066 169 1066 156 1065 155L981 71L906 146L831 71L746 156V169L831 254L906 179L981 254ZM1256 -287C1357 -287 1472 -249 1472 -123V13C1422 72 1261 111 1108 118V138L1324 247C1430 118 1506 31 1506 -156C1506 -362 1414 -460 1323 -460C1226 -460 1130 -362 1130 -177C1130 -104 1145 -51 1199 -25H1258V-203C1208 -233 1158 -262 1158 -272C1158 -282 1219 -287 1256 -287ZM1812 -403C1827 -439 1834 -477 1834 -516V-518L1870 -560L1816 -760H1796L1721 -654L1741 -242C1711 -206 1684 -171 1660 -143C1500 -140 1342 -154 1258 -203H1199V-25C1285 23 1420 42 1561 42C1770 42 1993 1 2094 -47C2108 -54 2126 -62 2146 -72L2210 -203C2272 -331 2197 -460 2060 -460C1944 -460 1846 -367 1767 -273L1760 -276ZM1987 -298C2089 -298 2130 -248 2171 -218C2031 -171 1856 -152 1709 -145C1767 -219 1859 -298 1987 -298Z"/><path fill="currentColor" d="M3248 -354H3228L3197 -220C3196 -216 3195 -211 3194 -207C3110 -195 2915 -170 2788 -170C2638 -170 2549 -205 2549 -341C2549 -364 2552 -394 2555 -422H2535C2514 -346 2502 -283 2502 -220C2502 -35 2602 19 2750 19C2877 19 3056 -21 3146 -42L3189 -165C3186 -87 3225 -48 3266 -25H3325V-203C3292 -222 3256 -244 3252 -296ZM3004 -448C3005 -449 3005 -462 3004 -463L2920 -547L2845 -472L2770 -547L2685 -462V-449L2770 -364L2845 -439L2920 -364ZM3266 -25C3318 5 3395 19 3478 19C3583 19 3699 -4 3788 -47C3839 -72 3850 -116 3865 -156C3909 -63 3960 0 4035 0C4067 0 4084 -17 4084 -49V-189C4009 -189 3961 -224 3930 -290H3914L3874 -235C3831 -195 3777 -192 3690 -176C3640 -167 3589 -163 3541 -163C3448 -163 3367 -178 3325 -203H3266ZM4000 170C4001 169 4001 156 4000 155L3916 71L3841 146L3766 71L3681 156V169L3766 254L3841 179L3916 254ZM4085 -189C4053 -189 4036 -172 4036 -140V0C4069 0 4120 -14 4136 -30L4182 -161C4199 -44 4249 0 4325 0C4358 0 4374 -16 4374 -49V-189C4298 -189 4275 -201 4275 -239V-428H4255L4169 -322L4176 -214C4176 -207 4177 -199 4178 -193C4146 -190 4113 -189 4085 -189ZM4277 185C4278 184 4278 169 4277 168L4180 71L4082 169V184L4180 282ZM4374 -189C4342 -189 4326 -173 4326 -141V0C4365 0 4427 -11 4460 -36L4495 -171C4488 -37 4561 0 4643 0C4675 0 4692 -17 4692 -49V-189C4613 -189 4561 -217 4556 -291L4552 -354H4532L4511 -269C4504 -242 4500 -218 4497 -196C4472 -194 4419 -189 4374 -189ZM4675 -518C4676 -519 4676 -532 4675 -533L4591 -617L4516 -542L4441 -617L4356 -532V-519L4441 -434L4516 -509L4591 -434ZM4596 -682C4597 -683 4597 -696 4596 -697L4514 -779L4430 -696V-684L4514 -600ZM4644 0C4715 0 4813 -17 4870 -50L4920 -184C4936 -226 4944 -267 4943 -308L4966 -362L4878 -487H4858L4788 -322C4834 -281 4880 -242 4911 -205C4854 -195 4767 -189 4693 -189C4661 -189 4644 -172 4644 -140ZM4973 -628C4974 -629 4974 -642 4973 -643L4889 -727L4814 -652L4739 -727L4654 -642V-629L4739 -544L4814 -619L4889 -544Z"/></svg></h1>
     <p>سكن ومزامنة صوت لأجهزة <bdi>Enigma2</bdi></p>
   </section>
@@ -192,19 +193,20 @@ dialog textarea{display:block;resize:vertical;width:100%;padding:13px;margin:20p
    <div class="lead">
      <div>
        <h2 id="install-head"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg> أمر التثبيـت</h2>
-       <p>انسخ الأمر والصقه في طرفية الرسيفر بحساب <bdi>root</bdi> عبر <bdi>SSH</bdi> أو <bdi>Telnet</bdi> على شبكة موثوقة.</p>
+       <p>انسخ الأمر والصقه في طرفية الرسيفر بحساب <bdi>root</bdi> عبر <bdi>SSH</bdi> أو <bdi>Telnet</bdi> على شبكة موثوقة. تأكد من ضبط تاريخ الرسيفر ووقته قبل البدء.</p>
      </div>
      <button type="button" class="copy" hidden data-copy="install" aria-label="نسخ أمر التثبيت"><span class="default"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>نسخ أمر التثبيت</span><span class="ok" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>تم النسخ</span></button>
    </div>
-   <div class="console" dir="ltr"><code id="cmd-install" dir="ltr" tabindex="0">(u=https://github.com/ZEO9/tuwaiq/raw/main/start;f=$(mktemp)&amp;&amp;trap 'rm "$f"' 0&amp;&amp;(curl -qfsSL $u&gt;"$f"||wget -qO "$f" $u)&amp;&amp;echo "<span>9632f0828890130157b5a5edb7561f48a0e1ece120dcd1a472c735c6e6f10877</span>  $f"|sha256sum -c -&amp;&amp;sh "$f")</code></div>
+   <div class="console" dir="ltr"><code id="cmd-install" dir="ltr" tabindex="0">(u=https://raw.githubusercontent.com/ZEO9/tuwaiq/main/start; s=$(curl -qfsSL "$u" 2&gt;/dev/null) || s=$(wget -O- "$u") &amp;&amp; sh -c "$s")</code></div>
    <div class="info">
-     <p><svg class="icon" aria-hidden="true"><use href="#shield"/></svg> <span>يتحقق الأمر من بصمة المشغّل <bdi>SHA-256</bdi> وتوقيع الناشر قبل التثبيت.</span></p>
+     <p><svg class="icon" aria-hidden="true"><use href="#shield"/></svg> <span>يتحقق المشغّل من توقيع الإصدار قبل التثبيت.</span></p>
      <a href="#advanced">فحص التوافق والخيارات <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
    </div>
    <noscript>النسخ التلقائي يحتاج إلى جافاسكربت. حدّد نص الأمر وانسخه يدويًا.</noscript>
   </section>
   <section class="manage" aria-labelledby="manage">
    <h2 class="section-title" id="manage">بعد التثبيـت</h2>
+   <p class="maintenance">افتح إعدادات طويق واضغط زر <bdi dir="ltr">INFO</bdi> على الريموت لفتح مركز الصيانة وعرض الإصدار وفحص الملفات والتحديث.</p>
    <div class="trio">
     <article>
       <h3><svg class="icon" aria-hidden="true"><use href="#arrows"/></svg> التحديث</h3>
@@ -228,13 +230,13 @@ dialog textarea{display:block;resize:vertical;width:100%;padding:13px;margin:20p
     <details id="advanced">
       <summary>فحص التوافق وخيارات التثبيت <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
       <p>يفحص هذا الأمر توافق الجهاز دون تركيب طويق أو تغيير القناة. يحتاج إلى <bdi>OpenSSL</bdi> واتصال آمن مع <bdi>GitHub</bdi> وأداة <bdi>curl</bdi> أو <bdi>wget</bdi>. عند استخدام <bdi>BusyBox wget</bdi> وحده تحتاج أيضًا إلى <bdi>Python 3</bdi> مع دعم <bdi>HTTPS</bdi>.</p>
-      <div class="console" dir="ltr"><code dir="ltr" id="cmd-check">(u=https://github.com/ZEO9/tuwaiq/raw/main/start;f=$(mktemp)&amp;&amp;trap 'rm "$f"' 0&amp;&amp;(curl -qfsSL $u&gt;"$f"||wget -qO "$f" $u)&amp;&amp;echo "9632f0828890130157b5a5edb7561f48a0e1ece120dcd1a472c735c6e6f10877  $f"|sha256sum -c -&amp;&amp;sh "$f" --check)</code></div>
+      <div class="console" dir="ltr"><code dir="ltr" id="cmd-check">(u=https://github.com/ZEO9/tuwaiq/raw/main/start;f=$(mktemp)&amp;&amp;trap 'rm "$f"' 0&amp;&amp;([ "$(date +%Y)" -ge 2026 ]&amp;&amp;(curl -qfsSL $u&gt;"$f"||wget -qO "$f" $u)||{ date;echo "Check date/time and network" &gt;&amp;2;exit 1;})&amp;&amp;echo "9632f0828890130157b5a5edb7561f48a0e1ece120dcd1a472c735c6e6f10877  $f"|sha256sum -c -&amp;&amp;sh "$f" --check)</code></div>
       <button type="button" class="copy" hidden data-copy="check" aria-label="نسخ أمر فحص التوافق"><span class="default"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>نسخ أمر فحص التوافق</span><span class="ok" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>تم النسخ</span></button>
       <div class="extras" hidden>
        <h3>خيارات التثبيت</h3>
-       <p>يختار أمر التثبيت الرئيسي الحزمة المناسبة لجهازك تلقائيًا. استخدم الخيارات التالية عند حاجتك إلى تخصيص التثبيت فقط.</p>
+       <p>يتحقق هذا الأمر أيضًا من بصمة المشغّل قبل تشغيله. اترك الخيارين فارغين للتثبيت التلقائي، أو خصّص التثبيت لجهازك.</p>
        <div class="modes"><label><input type="checkbox" id="lite">عرض خفيف <bdi>HD / SD</bdi></label><label><input type="checkbox" id="skin">السكن دون المزامنة</label></div>
-       <div class="console" dir="ltr"><code dir="ltr" id="cmd-custom"></code></div>
+       <div class="console" dir="ltr"><code dir="ltr" id="cmd-custom">(u=https://github.com/ZEO9/tuwaiq/raw/main/start;f=$(mktemp)&amp;&amp;trap 'rm "$f"' 0&amp;&amp;([ "$(date +%Y)" -ge 2026 ]&amp;&amp;(curl -qfsSL $u&gt;"$f"||wget -qO "$f" $u)||{ date;echo "Check date/time and network" &gt;&amp;2;exit 1;})&amp;&amp;echo "9632f0828890130157b5a5edb7561f48a0e1ece120dcd1a472c735c6e6f10877  $f"|sha256sum -c -&amp;&amp;sh "$f")</code></div>
        <button type="button" class="copy" hidden data-copy="custom" aria-label="نسخ أمر التثبيت المخصّص"><span class="default"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>نسخ أمر التثبيت المخصّص</span><span class="ok" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>تم النسخ</span></button>
       </div>
     </details>
@@ -248,9 +250,19 @@ dialog textarea{display:block;resize:vertical;width:100%;padding:13px;margin:20p
       <p>أوقف المزامنة وخذ نسخة احتياطية من الإعدادات. استخدم أمر التثبيت الرئيسي أعلى الصفحة مرة واحدة، ثم استخدم أمر التحديث في المرات القادمة. إذا كان طويق نشطًا على <bdi>DreamOS</bdi> أو صورة تستخدم مساره القديم، فاختر السكن الافتراضي وأعد تحميل الواجهة أولًا.</p>
     </details>
     <details>
+      <summary>ماذا أفعل إذا ظهر تاريخ ١٩٧٠ أو تعذّر التحميل؟ <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+      <p>إذا تعذّر التنزيل أو ظهرت رسالة <bdi dir="ltr">Check date/time and network</bdi>، قارن التاريخ والوقت الظاهرين بساعة جوالك. صحّح الوقت من إعدادات الرسيفر أو فعّل مزامنة الوقت، ثم تأكد من اتصال الإنترنت وأعد المحاولة. لا يغيّر الأمر ساعة الرسيفر.</p>
+    </details>
+    <details id="rescue">
+      <summary>كيف أرجع للسكن الافتراضي إذا تعذّر فتح الواجهة؟ <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+      <p>من إصدار <bdi dir="ltr">.55</bdi>، افتح طرفية الرسيفر وشغّل أمر الإنقاذ دون إنترنت. اكتب <bdi dir="ltr">RESCUE</bdi> عند طلب التأكيد. ترجع الواجهة للسكن الافتراضي وتبقى قوائمك وإعدادات طويق محفوظة.</p>
+      <div class="console" dir="ltr"><code dir="ltr" id="cmd-rescue">tuwaiq rescue</code></div>
+      <button type="button" class="copy" hidden data-copy="rescue" aria-label="نسخ أمر الإنقاذ"><span class="default"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>نسخ أمر الإنقاذ</span><span class="ok" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>تم النسخ</span></button>
+    </details>
+    <details>
       <summary>ماذا أفعل عند فشل التحقق؟ <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
       <p>توقّف ولا تتجاوز التحقق. راجع مصدر الأمر، وتأكد من ساعة الرسيفر وشهادات الاتصال وتوفر <bdi>OpenSSL</bdi> من مستودع الصورة. تحقّق من <a href="https://github.com/ZEO9/tuwaiq/releases/latest">الإصدار الرسمي</a> قبل أي محاولة أخرى.</p>
-      <p>يحتوي أمر التثبيت على بصمة المشغّل. احتفظ بنسخة من الأمر من مصدر تثق به للمقارنة لاحقًا. من يستطيع تغيير الأمر كاملًا يستطيع تغيير البصمة معه.</p>
+      <p>يحمّل الأمر المختصر المشغّل من <bdi>GitHub</bdi> عبر <bdi>HTTPS</bdi>. للتحقق أيضًا من بصمة المشغّل، استخدم أمر التثبيت المخصّص ضمن خيارات التثبيت.</p>
     </details>
     <details>
       <summary>كيف أزيل طويق وأحتفظ بإعداداتي؟ <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
@@ -288,7 +300,7 @@ dialog textarea{display:block;resize:vertical;width:100%;padding:13px;margin:20p
   }));
   one('.themes').hidden = false;
 
-  const original = one('#cmd-install').textContent;
+  const original = one('#cmd-custom').textContent;
   const custom = () => {
     const lite = one('#lite').checked ? ' --lite' : '';
     const skin = one('#skin').checked ? ' --skin-only' : '';
