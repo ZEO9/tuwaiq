@@ -1,11 +1,19 @@
 #!/bin/sh
-# Tuwaiq stable launcher 2. Keep these bytes identical across skin releases.
+# Tuwaiq stable launcher 3. Keep these bytes identical across skin releases.
 set -eu
 umask 077
+unset CDPATH ENV BASH_ENV
+PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/usr/local/sbin
+export PATH
 fail() { printf '%s\n' "$1" >&2; exit 1; }
 command -v openssl >/dev/null 2>&1 || fail 'يلزم OpenSSL للتحقق من توقيع طويق. ثبّته من مستودع الصورة ثم أعد تشغيل الأمر.'
+for tool in sha256sum wc mktemp awk; do
+    command -v "$tool" >/dev/null 2>&1 || fail "Missing tool: $tool"
+done
 release='https://github.com/ZEO9/tuwaiq/releases'
 dir=$(mktemp -d /tmp/tuwaiq-link.XXXXXXXX) || fail 'تعذّر تجهيز مساحة مؤقتة.'
+case "$dir" in /tmp/tuwaiq-link.????????) ;; *) fail 'تعذّر تأمين المساحة المؤقتة.' ;; esac
+[ -d "$dir" ] && [ ! -L "$dir" ] || fail 'تعذّر تأمين المساحة المؤقتة.'
 trap 'rm -rf "$dir"' 0
 trap 'exit 1' INT TERM HUP
 cd "$dir"
@@ -24,15 +32,18 @@ m3ZbyUPhyQsU5P7TVKFWyK6BcE6yCFuUh7RZdUzt+GSbAgMBAAE=
 PUBLIC_KEY
 
 # The pointer is data, never shell. Require validated HTTPS for each request.
-fetch() {
+transfer() (
+    # Bound writes even with chunked responses and older download tools.
+    ulimit -f "$(( ($3 + 511) / 512 ))" 2>/dev/null || :
     if command -v curl >/dev/null; then
-        curl -qfsSL --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 90 --max-filesize "$3" -o "$2" "$1"
+        curl -qfsSL --proto '=https' --proto-redir '=https' --max-redirs 5 --connect-timeout 15 --max-time 90 --max-filesize "$3" -o "$2" "$1"
     elif wget --version 2>/dev/null | grep -q '^GNU Wget '; then
-        wget --no-config --https-only -q -T 20 -t 2 -O "$2" "$1"
+        wget --no-config --https-only --max-redirect=5 -q -T 20 -t 2 -O "$2" "$1"
     elif command -v python3 >/dev/null; then
         python3 -I -B - "$1" "$2" "$3" 2>/dev/null <<'PY'
 import ssl, sys, urllib.request
 class HTTPSRedirect(urllib.request.HTTPRedirectHandler):
+    max_redirections = 5
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if not newurl.startswith("https://"):
             raise ValueError()
@@ -43,12 +54,17 @@ with opener.open(sys.argv[1], timeout=20) as resp:
     data=resp.read(limit+1)
     if len(data)>limit or resp.status!=200:
         raise ValueError()
-    with open(sys.argv[2],"wb") as dst:
+    with open(sys.argv[2],"xb") as dst:
         dst.write(data)
 PY
     else
         fail 'يلزم curl أو GNU Wget أو Python 3 مع دعم HTTPS للتحقق من الإصدار. يمكن التثبيت من USB.'
     fi
+)
+fetch() {
+    case "$1" in "$release/"*) ;; *) return 1 ;; esac
+    transfer "$@" || return 1
+    [ -f "$2" ] && [ ! -L "$2" ] && [ -s "$2" ] && [ "$(wc -c < "$2")" -le "$3" ]
 }
 fetch "$release/latest/download/current" current 128 || fail 'تعذّر تحميل بيانات الإصدار من GitHub. تحقّق من اتصال الإنترنت وساعة الرسيفر وشهادات HTTPS.'
 bad='ملف الإصدار لا يطابق الصيغة المطلوبة.'
@@ -60,9 +76,23 @@ case "$sum" in ''|*[!0-9a-f]*) fail "$bad" ;; esac
 [ "${#sum}" -eq 64 ] && [ -z "$rest" ] && [ "$(wc -l < current)" -eq 1 ] || fail "$bad"
 [ "$(wc -c < current)" -eq "$((${#tag}+66))" ] || fail "$bad"
 
+# Accept only canonical numeric release tags. Reject older, even correctly
+# signed, releases if the latest pointer is rolled back before this baseline.
+LC_ALL=C awk -v ver="${tag#v}" 'BEGIN {
+    if (split(ver,v,"[.]") != 3) exit 1
+    for (i=1;i<=3;i++)
+        if (v[i] !~ /^(0|[1-9][0-9]*)$/ || length(v[i])>9) exit 1
+    if (v[1]+0 < 1 || length(v[2])!=8) exit 1
+    if (v[1]+0 == 1 && (v[2]+0 < 20261221 || (v[2]+0 == 20261221 && v[3]+0 < 68))) exit 1
+}' || fail 'بيانات الإصدار قديمة أو غير صالحة. توقف التثبيت.'
+if [ "$tag" = v1.20261221.68 ]; then
+    [ "$sum" = 6926525f0af1fd1531cee7650acd764d3dc6a404eb6b07ecdf0fa70f818b750f ] ||
+        fail 'بصمة المثبّت لا تطابق الإصدار المعتمد. توقف التثبيت.'
+fi
+
 # Bind the exact release tag and installer digest together, then fetch the installer.
 base="$release/download/$tag"
-fetch "$base/current.sig" current.sig 1024 || fail 'تعذّر تحميل توقيع الإصدار. توقف التثبيت.'
+fetch "$base/current.sig" current.sig 384 || fail 'تعذّر تحميل توقيع الإصدار. توقف التثبيت.'
 [ "$(wc -c < current.sig)" -eq 384 ] &&
     openssl dgst -sha256 -verify publisher.pem -signature current.sig current >/dev/null 2>&1 ||
     fail 'تعذّر التحقق من توقيع ناشر طويق. توقف التثبيت قبل تشغيل أي ملف من الإصدار.'
