@@ -1,0 +1,759 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-ouHpTkVxoB8MoPeFwzv9TQpcQzN//lSqqyRpJvK3CyI='; style-src 'sha256-vBEB4FmaAOQ5FFOnntXl424SVEPTMBtOURfiO7skjEk='; img-src 'self'; font-src 'self'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>دليل أوتو تايم شفت بالصور | مزامنة طويق</title>
+<meta name="description" content="اربط جوالك، أضف مصدر التعليق واضبط فرق التوقيت بين الصوت والصورة. شرح مصوّر لأزرار مزامنة طويق وحلول الانقطاع على أجهزة Enigma2.">
+<link rel="canonical" href="https://zeo9.github.io/tuwaiq/sync/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="دليل أوتو تايم شفت بالصور | مزامنة طويق">
+<meta property="og:description" content="اربط جوالك، أضف مصدر التعليق واضبط فرق التوقيت بين الصوت والصورة. شرح مصوّر لأزرار مزامنة طويق وحلول الانقطاع على أجهزة Enigma2.">
+<meta property="og:image" content="https://zeo9.github.io/tuwaiq/ridge.webp">
+<meta property="og:url" content="https://zeo9.github.io/tuwaiq/sync/">
+<meta name="theme-color" content="#0c0d0e">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Najd;src:url(../medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Najd;src:url(../bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--base:#0c0d0e;--key:#f2dfa6;--deep:#c9a24b;--rgb:228,193,120;--tint:#d9b974;--text:#f7f5ef;--sub:#c1c1c2;--hint:#acafb2;--hair:#ffffff1c;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+:root.silver{--key:#f2f3f4;--deep:#afb8c6;--rgb:191,207,225;--tint:#bdcadc;--text:#f8fafc}
+*{box-sizing:border-box}
+html{background:var(--base);scroll-padding-top:24px}
+body{margin:0;font:500 16px/1.7 Najd,Tahoma,Arial,sans-serif;color:var(--text);position:relative}
+h1,h2,h3,p{margin:0}
+a,button,summary,label{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a:hover{color:var(--key)}
+button{border:0;background:none;font:inherit;padding:0}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:2px solid var(--key);outline-offset:4px}
+[hidden]{display:none!important}
+::selection{color:#0c0d0e;background:var(--key)}
+svg{flex-shrink:0;display:block}
+.icon{width:1.18em;height:1.18em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.defs{position:absolute;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.shell{max-width:1112px;width:87%;margin-inline:auto;position:relative}
+.panorama{position:absolute;inset:0 0 auto;height:610px;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 55% 50%,rgba(var(--rgb),.06),transparent 70%)}
+.panorama img{width:78%;height:100%;object-fit:cover;object-position:50% 43%;position:absolute;left:0;top:0;filter:saturate(.77);mask-image:linear-gradient(90deg,#000 15%,#000e 59%,transparent 100%);transition:filter .45s}
+.silver .panorama img{filter:grayscale(1) brightness(.93)}
+.panorama div{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,10,.83),rgba(8,9,10,.45) 14%,transparent 36%,rgba(12,13,14,.16) 48%,#0c0d0e 93%),linear-gradient(90deg,transparent 43%,rgba(12,13,14,.2) 57%,#0c0d0e 83%)}
+header,nav,.themes,.themes button,.wordmark,.repo,.release,h2,h3,.lead,.info,.info p,.info a,.bar,.copy,.modes,label,footer,footer a,footer span{display:flex;align-items:center}
+header{height:88px;justify-content:space-between;border-bottom:1px solid var(--hair)}
+.wordmark{gap:13px}
+.cliff{width:68px;height:38px}
+.wordmark div{width:64px}
+.wordmark span{display:block;letter-spacing:3.5px;font:700 9px/1 Arial,sans-serif;margin-top:5px;text-align:center;padding-left:3px;color:var(--key)}
+nav{gap:22px}
+.repo{gap:9px;font:600 15px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;height:44px}
+.repo:after{content:"";height:21px;width:1px;background:#ffffff30;margin-left:13px}
+.themes{gap:2px;background:#08090a70;border:1px solid #ffffff26;border-radius:40px;padding:3px}
+.themes button{position:relative;gap:8px;border-radius:30px;font-size:14px;line-height:1.3;color:var(--sub);padding:0 15px;height:34px;transition:background-color .2s}
+.themes button:before{position:absolute;inset:-5px 0;content:""}
+.themes i{width:12px;height:12px;border-radius:50%;background:linear-gradient(155deg,#ffedbc 14%,#e6ca82 51%,#a37531 95%)}
+.themes [data-theme=silver] i{background:linear-gradient(155deg,#fff 14%,#ced5de 51%,#8e96a0 95%)}
+.themes button[aria-pressed=true]{background:rgba(var(--rgb),.16);color:var(--key);box-shadow:0 0 0 1px rgba(var(--rgb),.22) inset}
+.hero{padding:54px 0 52px;display:grid;justify-items:start}
+.release{gap:8px;font-size:15px;line-height:1.4;color:var(--key)}
+.release bdi{font:500 14px/1.4 var(--mono);letter-spacing:.02em}
+.release .icon{width:17px}
+.release:hover{text-decoration:underline;text-underline-offset:5px}
+h1{margin:20px 0 14px;width:clamp(320px,31vw,430px);color:var(--text)}
+h1 svg{width:100%;height:auto}
+.hero p{font-size:clamp(20px,1.7vw,25px);color:#e1ddd6;line-height:1.6}
+.hero bdi{font-family:Arial,sans-serif;font-size:.92em;color:var(--key)}
+.feature,article{position:relative;isolation:isolate}
+.feature{--cut:26px;--edge:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut));padding:29px 32px 14px;border-radius:0 20px 20px 20px;background:linear-gradient(120deg,rgba(var(--rgb),.62),rgba(var(--rgb),.21) 55%,rgba(var(--rgb),.46));clip-path:var(--edge)}
+.feature:before{content:"";position:absolute;z-index:-1;inset:1px;border-radius:0 19px 19px 19px;clip-path:polygon(25.5px 0,100% 0,100% 100%,0 100%,0 25.5px);background:radial-gradient(ellipse at 9% -15%,rgba(var(--rgb),.105),transparent 62%),linear-gradient(125deg,#1b1b1b,#151617 86%)}
+.lead{justify-content:space-between;gap:22px}
+h2,h3{font-weight:700;line-height:1.45;gap:12px}
+h2{font-size:26px}
+h2 .icon,h3 .icon{color:var(--key);stroke-width:1.55}
+.lead p,article p,details p,dialog p{font-size:16px;color:var(--sub)}
+.lead p{margin-top:6px}
+.copy,.close{border-radius:9px;font-weight:700;justify-content:center;gap:10px;min-height:44px;position:relative;white-space:nowrap;transition:background-color .18s,filter .18s}
+.copy .ok,.copy.done .default{visibility:hidden}
+.copy>span{display:flex;align-items:center;justify-content:center;gap:9px}
+.copy .ok{position:absolute;inset:0}
+button[hidden]{display:none}
+.lead .copy,.close{background:linear-gradient(110deg,var(--key),var(--tint));color:#191711;padding:0 28px;min-height:56px;font-size:18px;box-shadow:inset 0 1px 0 #ffffff4a,0 6px 18px #0002}
+.lead .copy:hover,.close:hover{filter:brightness(1.1)}
+.copy.done{color:#bde9c9;border-color:#9bd3a4}
+.lead .copy.done{background:#c3e2cb;color:#0c3021}
+.console,.bar{background:#08090bc4;border:1px solid #ffffff17;border-radius:10px;direction:ltr}
+.console{display:flex;align-items:baseline;gap:12px;margin-top:22px;padding:16px 20px}
+.console:before,.bar:before{content:"$";font:500 15px/1.7 var(--mono);color:var(--deep);user-select:none}
+code{font:500 14px/1.78 var(--mono);color:#e7e8ea;text-align:left;word-break:break-all;overflow-wrap:anywhere;white-space:pre-wrap;user-select:all;-webkit-user-select:all;font-variant-ligatures:none;min-width:0}
+code span{color:var(--key)}
+.info{justify-content:space-between;gap:12px;margin-top:5px}
+.info p,.info a{gap:8px}
+.info p{font-size:14px;color:var(--hint)}
+.info p .icon{color:var(--key);width:18px;height:18px}
+.info a{font-size:15px;color:var(--key);min-height:44px}
+.info a:hover{text-decoration:underline;text-underline-offset:4px}
+.section-title{margin:30px 0 17px;gap:14px;font-size:21px}
+.section-title:after{content:"";height:1px;flex:1;background:var(--hair)}
+.section-title:before{content:"";height:13px;width:14px;transform:skew(-28deg);background:linear-gradient(90deg,var(--deep) 0 18%,transparent 18% 40%,var(--deep) 40% 58%,transparent 58% 80%,var(--key) 80%)}
+.maintenance{margin:-7px 0 17px;font-size:15px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+article{display:flex;flex-direction:column;padding:22px;background:linear-gradient(120deg,#17191b,#131416);border:1px solid var(--hair);border-radius:16px}
+h3{font-size:22px;gap:11px}
+h3 .icon{width:24px;height:24px;stroke-width:1.7}
+.remove h3 .icon{color:#e2a39a}
+article p{font-size:15px;margin:10px 0 19px;line-height:1.78}
+.bar{margin-top:auto;padding:1px 3px 1px 14px;gap:9px}
+.bar code{font-size:15px}
+.bar .copy{margin-left:auto;direction:rtl;background:none;color:var(--key);font-size:14px;padding:0 10px}
+.bar .copy:before{content:"";height:21px;width:1px;position:absolute;left:-3px;top:calc(50% - 10px);background:var(--hair)}
+.bar .copy:hover,.themes button:hover{background-color:rgba(var(--rgb),.09)}
+.bar .copy.done{color:#bde9c9}
+.bar .ok{font-size:12px;gap:4px}
+.guide{margin:48px 0}
+.guide .section-title{margin-bottom:5px}
+details{border-bottom:1px solid var(--hair);padding:0 0 0 4px}
+summary{display:block;position:relative;padding:18px 0 18px 38px;font-size:17px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .icon{position:absolute;left:2px;top:calc(50% - 10px);color:var(--key)}
+summary:hover,details[open] summary,details a{color:var(--key)}
+details[open] summary .icon{transform:rotate(180deg)}
+details[open]{padding-bottom:20px}
+details p{max-width:880px;margin-bottom:10px}
+details a{text-decoration:underline;text-underline-offset:4px}
+details .copy{margin-top:12px;background:rgba(var(--rgb),.09);border:1px solid rgba(var(--rgb),.28);padding:0 20px;color:var(--key)}
+details .copy:hover{background:rgba(var(--rgb),.18)}
+.extras{margin-top:24px;border-top:1px solid var(--hair);padding-top:24px}
+.extras h3{font-size:18px;margin-bottom:7px}
+.modes{gap:20px;flex-wrap:wrap}dialog:not([open]){display:none}
+label{gap:8px;min-height:44px}
+input{width:18px;height:18px;accent-color:var(--key);margin:0}
+footer{justify-content:space-between;padding:4px 0 38px;color:var(--hint)}
+footer span{gap:10px;font:700 12px/1 Arial,sans-serif;letter-spacing:3px}
+footer span svg{width:44px;height:26px;opacity:.9}
+footer a{gap:8px;min-height:44px;font-size:15px}
+footer a .icon{height:16px;width:16px}
+dialog{background:#1a1b1e;border:1px solid var(--tint);width:min(94vw,560px);padding:24px;border-radius:16px;color:var(--text)}
+dialog::backdrop{background:#000a}
+dialog textarea{display:block;resize:vertical;width:100%;padding:13px;margin:20px 0;background:var(--base);border:0;border-radius:8px;overflow-wrap:anywhere;font:500 16px/1.5 var(--mono)}
+.close{min-height:44px;font-size:16px}
+@media(min-width:1650px){.panorama img{object-position:50% 40%;max-width:1550px}.panorama{max-width:2000px;left:50%;right:auto;transform:translateX(-50%);width:100%;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent)}}
+
+/* Navigation and landing page */
+.shell{max-width:1170px}
+.skip{position:absolute;z-index:9;top:-100px;right:15px;background:var(--base);padding:10px 20px}
+.skip:focus{top:4px}
+header{display:block;position:relative;height:auto;z-index:5;border:0}
+.top,.tools,.view,.actions,.start,.eyebrow,.gold,.ghost,#menu-key{display:flex;align-items:center}
+.top{min-height:86px;border-bottom:1px solid #ffffff20;justify-content:space-between;gap:28px}
+.top nav{gap:clamp(19px,2.5vw,44px);align-self:stretch;margin-inline-start:2%}
+.top nav a{display:grid;align-items:center;position:relative;white-space:nowrap;font-size:16px;color:#dedcda}
+.top nav a:hover,.top nav [aria-current]{color:var(--key)}
+.top nav [aria-current]:after{content:"";position:absolute;height:2px;width:100%;bottom:-1px;background:var(--key)}
+.tools{gap:22px}
+.repo span{display:none}
+.repo:after{margin-left:9px}
+#menu-key{width:38px;height:40px;justify-content:center;color:var(--key)}
+#menu-key[aria-expanded=false] svg+svg,#menu-key[aria-expanded=true] svg:first-child{display:none}
+.panorama{height:715px;z-index:0}
+.panorama img{width:80%;object-position:50% 45%;mask-image:linear-gradient(90deg,#000 29%,#000e 62%,transparent);filter:saturate(.82)}
+.panorama div{background:linear-gradient(180deg,#08090aa6,transparent 40%,transparent 48%,#0c0d0e 98%),linear-gradient(90deg,transparent 35%,#0c0d0e12 45%,#0c0d0ecf 67%,#0c0d0ef3 84%)}
+.hero{padding:66px 0 61px}
+.hero h1{width:clamp(350px,32vw,470px);margin:22px 0 17px}
+.hero p{font-size:clamp(20px,1.75vw,25px);color:#dedbd4}
+.hero .release{font-size:15px}
+.actions{gap:12px;margin-top:29px}
+.actions button,.start{min-height:53px;border-radius:10px;padding:0 24px;font-size:17px;font-weight:700}
+.gold,.start{background:linear-gradient(112deg,var(--key) 10%,var(--tint));color:#19160e;box-shadow:inset 0 1px #fff4}
+.gold:hover,.start:hover{filter:brightness(1.09);color:#0c0d0e}
+.gold.done{color:#122619;background:#cde5cb}
+.ghost{border:1px solid #ffffff3b;background:#141517a6}
+.ghost:hover{border-color:var(--key);color:var(--key)}
+.view{gap:10px;margin-top:12px;min-height:38px;font-size:15px;color:#c2bfb8}
+.view svg:last-child{width:14px}
+.promo{position:relative;isolation:isolate;display:grid;grid-template-columns:43% 57%;align-items:center;border-radius:22px;overflow:hidden;background:linear-gradient(116deg,rgba(var(--rgb),.45),rgba(var(--rgb),.12),rgba(var(--rgb),.38));padding:1px}
+.promo:before{content:"";position:absolute;inset:1px;border-radius:21px;z-index:-1;background:radial-gradient(ellipse at 28% 52%,rgba(var(--rgb),.09),transparent 49%),linear-gradient(110deg,#151515,#101114 48%,#1b1b1a)}
+.pitch{padding:40px 44px 40px 0;position:relative;z-index:1}
+.eyebrow{color:var(--key);font-size:16px;gap:10px}
+.eyebrow i{height:4px;width:4px;background:var(--tint);border-radius:50%}
+.pitch h2{font-size:clamp(33px,3.3vw,48px);margin:8px 0 7px}
+.pitch p{font-size:18px;line-height:1.8;max-width:405px;color:#d0d0d2;text-wrap:pretty}
+.start{display:inline-flex;min-height:46px;gap:20px;margin-top:23px;font-size:16px}
+.start .icon{transition:transform .18s}
+.start:hover .icon{transform:translateX(-4px)}
+.art{direction:ltr;position:relative;align-self:stretch;overflow:hidden;isolation:isolate}
+.art img{display:block}
+.art .wave{position:absolute;width:112%;left:-6%;top:4%;height:98%;object-fit:cover;opacity:.94}
+.art .remote{position:absolute;height:126%;top:11%;left:9%;transform:rotate(17deg);filter:drop-shadow(-15px 20px 16px #000a)}
+.art .sample{position:absolute;top:45%;right:7%;width:64%;filter:drop-shadow(0 16px 25px #000b)}
+.silver .art{filter:grayscale(1)}
+.panel{container-type:inline-size;position:relative;aspect-ratio:780/216;direction:rtl;color:#fafafa;line-height:1.3}
+.panel img{width:100%;height:auto;display:block}
+.panel b,.panel span,.panel i{display:flex;align-items:center;position:absolute;font-size:3.1cqw;height:20%;top:28%;white-space:nowrap}
+.panel .station,.panel .state{top:3%;height:26%;font-size:4.1cqw;right:11.55%}
+.panel .state{right:auto;left:4.2%;font-size:3.5cqw;color:#f2dfa6}
+.panel .source{right:4.3%}
+.panel .dir{right:22%;font-size:2.85cqw;color:#c2c5c9}
+.panel .lag{right:44%;color:#f2dfa6}
+.panel .score{left:4.2%}
+.panel .caption{font-size:2.86cqw;right:4%;top:51%;color:#d0d4d9}
+.panel .meter{height:1.5%;top:48.6%;left:4%;right:4%;background:#3d4044}
+.panel .meter.full{background:#f1d384}
+#install,.guide{margin-top:62px}
+.section-title{font-size:29px;margin-bottom:22px}
+.trio{margin-top:18px}
+footer{border-top:1px solid var(--hair);gap:26px;padding:24px 0 42px}
+footer .totop{margin-inline-start:auto}
+footer .wordmark{margin-inline-end:12px;opacity:.95;color:#f3f0e9}
+footer .cliff{width:45px}
+footer .wordmark div{width:48px}
+footer .wordmark span{font-size:7px;letter-spacing:2.2px}
+footer a{line-height:1.65}
+@media(min-width:1600px){.hero{padding:80px 0}.panorama{height:800px}}
+@media(max-width:1140px){
+ .shell{width:91%}.top{gap:17px}.top nav{margin:0;gap:20px}.top nav a{font-size:15px}.themes button{padding:0 11px}.wordmark{gap:9px}.cliff{width:54px}.wordmark div{width:57px}.wordmark span{letter-spacing:2.6px}
+ .pitch{padding:32px 32px 32px 0}.pitch p{font-size:17px}.trio{gap:12px}article{padding:18px}.bar{padding-left:9px;gap:6px}.bar code{font-size:14px}.art .remote{height:116%}
+}
+@media(max-width:930px){
+ .top{min-height:75px;flex-wrap:wrap;gap:0}.tools{gap:14px}.top nav{order:5;width:100%;justify-content:space-between}.top nav a{min-height:48px}
+ .js .top nav{display:none}.js .top nav.expanded{display:grid;gap:0;background:#131416;position:absolute;top:100%;padding:10px 20px;border:1px solid var(--hair);border-radius:14px;justify-content:stretch;box-shadow:0 12px 24px #0008}
+ .top nav [aria-current]:after{display:none}.tools .repo:after{display:none}
+ .panorama img{width:88%;object-position:37% 40%}.panorama div{background:linear-gradient(0deg,#0c0d0e 3%,transparent 50%,#0c0d0e88 100%),linear-gradient(90deg,transparent 25%,#0c0d0ed9 61%,#0c0d0ee6)}
+ .hero{padding:50px 0 42px}.hero h1{width:336px}.hero p{font-size:19px}.actions button{font-size:16px;padding:0 17px}
+ .pitch{padding-right:23px}.pitch h2{font-size:31px}.pitch p{font-size:16px}.art .remote{height:auto;width:30%;top:24%}.art .sample{width:74%;right:4%}.start{margin-top:17px}
+ .feature{padding:24px 22px 12px}.lead .copy{padding:0 20px}.trio{grid-template-columns:1fr}
+ article{display:grid;grid-template-columns:1fr 260px;column-gap:20px}article p{margin-bottom:0}.bar{grid-column:2;grid-row:1/3;align-self:center;margin:0}
+}
+@media(max-width:690px){
+ .shell{width:90%}.top{min-height:68px}.wordmark div{width:48px}.wordmark .cliff{width:46px;height:31px}.wordmark span{letter-spacing:2px;font-size:7px}.themes button{height:30px;font-size:12px;gap:6px;padding:0 9px}.themes i{width:10px;height:10px}.tools{gap:10px}.tools .repo{display:none}
+ .panorama{height:575px}.panorama img{width:100%;height:100%;object-position:45% 47%;mask-image:none;filter:saturate(.82)}.panorama div{background:linear-gradient(180deg,#0c0d0ed4,rgba(12,13,14,.16) 31%,rgba(12,13,14,.23) 36%,#0c0d0edb 56%,#0c0d0e 92%)}
+ .hero{justify-items:center;text-align:center;padding:154px 0 26px}.hero .release{font-size:13px;gap:6px}.hero .release bdi{font-size:12px}.hero h1{margin:14px 0 12px;width:min(74vw,337px)}
+ .hero p{font-size:clamp(16px,4.5vw,19px)}.actions{gap:8px;margin-top:19px;justify-content:center;width:100%}.actions button{font-size:clamp(13px,3.85vw,16px);min-height:48px;flex:1;max-width:200px;padding:0 6px}.actions .copy>span{gap:6px}.view{font-size:14px;margin-top:9px}
+ .promo{grid-template-columns:1fr;grid-template-rows:auto clamp(158px,48vw,246px);text-align:center;border-radius:18px}.promo:before{border-radius:17px}.eyebrow,.pitch h2{justify-content:center}.eyebrow{font-size:14px}.pitch{padding:25px 17px 0}.pitch h2{margin:6px 0;font-size:31px}.pitch p{margin:auto;font-size:15px}.art .remote{top:9%;width:26%;left:10%}.art .sample{top:41%;right:8%;width:66%}
+ #install,.guide{margin-top:39px}.section-title{font-size:23px;margin-bottom:16px}h3{font-size:20px}.feature{padding:22px 17px 12px}.lead,.info{display:block}.lead .copy{width:100%;margin-top:15px;font-size:16px;min-height:45px}.info p,.info a{font-size:14px}.info p{margin-top:15px}
+ .console{padding:13px 12px;gap:8px;margin-top:16px}.console code{font-size:13px}.trio{margin-top:13px}article{display:block;padding:18px}.bar{margin-top:14px}.bar code{font-size:15px}.modes{gap:6px 16px}summary{font-size:16px}details p,.lead p{font-size:15px}.guide{margin-bottom:30px}
+ footer{gap:6px 16px;flex-wrap:wrap;justify-content:start;padding:18px 0 28px}footer a{font-size:14px}footer .wordmark{width:100%}
+}
+@media(max-width:370px){.actions .icon{display:none}.themes button{padding:0 6px}.top .tools{gap:4px}.actions button{font-size:13px}.pitch h2{font-size:27px}.bar code{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+
+.promo .pitch{position:static}
+.promo .start:after{position:absolute;content:"";inset:0;z-index:4}
+.promo:has(.start:hover){background:linear-gradient(100deg,var(--deep),#ffffff20,var(--key))}
+.promo .start:hover{filter:none}
+@media(max-height:800px) and (min-width:931px){
+ .top{min-height:76px}.hero{padding:42px 0 34px}.hero h1{width:min(31vw,415px);margin:16px 0 10px}.actions{margin-top:22px}.pitch{padding-block:30px}.pitch h2{font-size:38px;margin:4px 0}.pitch p{font-size:17px}.start{margin-top:18px}.panorama{height:620px}
+}
+@media(max-width:690px){.pitch p{max-width:345px}.pitch{padding-top:22px}.actions .copy{font-size:clamp(13px,4.08vw,16px)}}
+
+
+/* Illustrated Sync manual */
+.tutorial{background:radial-gradient(ellipse 62% 310px at 18% 145px,rgba(var(--rgb),.075),transparent),var(--base)}
+.tutorial .top{min-height:78px}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:45px 0 36px;border-bottom:1px solid var(--hair);position:relative;isolation:isolate}
+.intro:before{content:"";position:absolute;background:url(wave.svg) center/contain no-repeat;left:0;width:47%;height:100%;z-index:-1;opacity:.17;mask-image:linear-gradient(90deg,transparent,#000 24%,#000 66%,transparent)}
+.intro h1{font-size:clamp(39px,4vw,60px);margin:7px 0 10px;width:auto;line-height:1.4}
+.intro p:last-child{font-size:19px;max-width:620px;color:#dbdad7;text-wrap:pretty}
+.intro .eyebrow{justify-content:flex-start}
+.intro bdi{font:700 12px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:2px}
+.quick,.quick button,.step-head,.selectors,.inline,.enlarge,figcaption,.zoom-tools,.zoom-tools button,.sim-title,.pad,.pad button,#jump{display:flex;align-items:center}
+.quick{gap:9px;flex-shrink:0}
+.quick button,.pad button{gap:9px;justify-content:center;font-size:15px;font-weight:700;min-height:46px;padding:0 16px;background:#17181b;border:1px solid #ffffff29;border-radius:10px;white-space:nowrap}
+.quick button:first-child{background:var(--key);color:#16151a}
+.quick button:hover,.pad button:hover{border-color:var(--key);filter:brightness(1.1)}
+.guide-layout{display:grid;grid-template-columns:203px minmax(0,1fr);gap:44px;margin:35px 0 62px}
+.index{position:sticky;top:24px}
+.index p{font-size:18px;font-weight:700;margin-bottom:16px}
+.index nav{display:grid;gap:3px;align-items:stretch}
+.index a{display:flex;gap:13px;align-items:center;font-size:15px;padding:9px 11px;color:var(--sub);border-radius:8px}
+.index a:hover{color:var(--key);background:#ffffff06}
+.index a[aria-current]{background:rgba(var(--rgb),.095);color:var(--key)}
+.index b,.step-head span{height:25px;aspect-ratio:1;display:grid;place-items:center;font-size:15px;line-height:1;border:1px solid #ffffff26;border-radius:50%;color:inherit}
+.index [aria-current] b,.step-head span{background:var(--key);color:var(--base);border:0;font-weight:700}
+.context,.readout{font-size:15px;line-height:1.8;color:var(--sub)}
+.context{border-inline-start:2px solid var(--tint);padding-inline-start:14px}
+.step{padding:40px 0 44px;scroll-margin-top:10px}
+.step+.step{border-top:1px solid var(--hair)}
+.step-head{gap:15px;margin-bottom:23px}
+.step-head span{height:36px;font-size:22px}
+.step-head h2{margin:0;font-size:clamp(25px,2.2vw,32px)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.prose p,.bindings,.step details p,.readout{font-size:17px;color:#d3d3d5;line-height:1.98;text-wrap:pretty}
+.prose p+p{margin-top:12px}
+.prose strong,.readout strong{color:#fff;font-weight:700}
+.prose h3{font-size:21px;margin:0 0 14px}
+.prose .hint,.hint{color:var(--sub);font-size:15px}
+.step details{border-top:1px solid var(--hair);border-bottom:0;margin-top:24px}
+.step summary{padding-bottom:3px}
+.step details[open]{padding-bottom:0}
+.step details[open] summary{padding-bottom:10px}
+.step details+details{margin-top:16px}
+.step a:not(.inline){color:var(--key);text-decoration:underline;text-underline-offset:4px}
+.inline{display:inline-flex;gap:12px;min-height:44px;color:var(--key);font-size:16px;margin-top:12px}
+kbd{font:700 .88em/1.4 Najd,Arial,sans-serif;border-radius:6px;padding:.08em .46em;border:1px solid #ffffff2b;color:#f7f6f2;background:#ffffff0b;line-height:1.35;white-space:nowrap}
+kbd:not(.key):before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-left:.43em;background:var(--k);vertical-align:middle}
+kbd.green{--k:#7bd698}kbd.red{--k:#ff766d}kbd.yellow{--k:#f5cb58}kbd.blue{--k:#61adff}
+.selectors{background:#1a1a1d;border-radius:11px;gap:4px;border:1px solid #ffffff14;padding:4px;width:fit-content;max-width:100%;margin-bottom:24px}
+.selectors button{padding:.2em 1.18em;min-height:40px;border-radius:7px;color:#c5c5ca;font-weight:700;font-size:15px;line-height:1.55}
+.selectors button[aria-pressed=true]{color:#181614;background:var(--key)}
+.selectors button[aria-pressed=false]:hover{background:#ffffff0b;color:#fff}
+.switch{margin-top:20px}
+figure{margin:0;max-width:100%;min-width:0}
+.canvas,#sim{background:radial-gradient(ellipse at 28% -20%,#dac79518,transparent 68%),linear-gradient(130deg,#202228,#141518 60%);border-radius:15px;border:1px solid #ffffff15;padding:clamp(12px,1.8vw,24px);position:relative}
+.canvas:has(.receiver){padding:16px}
+figcaption{min-height:46px;padding:6px 0 0;justify-content:space-between;gap:8px;color:var(--sub);font-size:14px}
+.enlarge{color:var(--key);gap:6px;justify-content:center;min-height:40px;min-width:69px}
+.enlarge svg{width:16px}
+.receiver,.link-pic{position:relative;isolation:isolate;container-type:inline-size;text-align:center;line-height:1.45;color:#f8f9fa}
+.receiver,.link-pic,.canvas>.panel{filter:drop-shadow(0 4px 12px #0004)}
+.receiver img,.link-pic img{width:100%;height:auto;display:block}
+.receiver:not(.opt){width:100%;margin:auto;max-width:420px}
+.receiver>b,.receiver>span,.rs-rows,.link-pic>b{display:flex;position:absolute;align-items:center;justify-content:center;gap:.5em;white-space:nowrap}
+.rs-count{left:5%;top:2%;height:8.6%;color:#cacdd0;font-size:3.5cqw}
+.rs-head{left:12.5%;width:75%;top:12.2%;height:8.55%;font-size:3.88cqw;color:#f2dfa6}
+.rs-rows{left:3.4%;width:93.2%;top:21.86%;height:61.1%;display:block}
+.rs-rows div{display:flex;align-items:center;width:100%;height:20%;gap:5%;padding-inline:4%;background:url(sync_station_row.png) center/100% 100%;font-size:3.95cqw;font-weight:700}
+.rs-rows small{color:#c2c6cb;width:6%;font-size:3.45cqw}
+.receiver:not(.opt) .rs-rows div:first-child{background-image:url(sync_station_focus.png);color:#f2dfa6}
+.receiver .empty{left:5%;width:90%;top:43.4%;height:16.1%;font-size:4cqw}
+.receiver .rs-note{left:4%;width:92%;top:84%;height:5.7%;font-size:3.18cqw;color:#c8cacf}
+.rs-main,.rs-listen,.rs-opt{top:91.3%;height:7%;font-size:3.25cqw}
+.rs-main{right:3.8%;width:26%;color:#14191e}
+.rs-listen{right:30.6%;width:35.6%}
+.rs-opt{left:4.5%;width:28%}
+.link-pic b{left:3%;bottom:14%;width:37.5%;font-size:2.1cqw;color:#f2dfa6}
+.receiver.opt .rs-rows{left:4.185%;width:91.63%;top:25.49%;height:44.35%}
+.opt .rs-rows div{height:33.333%;font-size:3cqw;justify-content:space-between;background-image:url(sync_option_row.png)}
+.opt .rs-rows b{width:31%;font-size:2.93cqw}
+.opt:not(.end) .rs-rows div:first-child,.opt.end .rs-rows div:last-child{background-image:url(sync_option_focus.png);color:#f2dfa6}
+.op-note{top:70.8%;height:10.4%;width:89%;right:5.5%;font-size:2.56cqw;color:#cecfd1}
+.phone-fig{width:min(100%,305px);margin:auto}
+.phone-fig .canvas{padding:0;border-radius:24px;background:#0b0c0e;border:4px solid #343539;box-shadow:0 12px 30px #0003}
+.phone{display:block;width:100%;height:auto;border-radius:20px}
+.phone-pair{grid-template-columns:1fr .9fr}
+#measure0 figure,#measure1 figure,#measure2 figure,#opt0 figure,#opt1 figure{width:min(100%,700px);margin-inline:auto}
+.readout{padding:16px 20px;border-radius:12px;background:#ffffff09;font-size:16px;margin-top:14px}
+#sim{margin:24px auto 0;max-width:720px;text-align:center;direction:rtl}
+.sim-title{font-weight:700;font-size:19px;gap:10px;margin-bottom:23px}
+.sim-title span{margin-inline-start:auto;font-size:14px;font-weight:500;color:var(--sub)}
+.sim-title svg{color:var(--key)}
+#sim output{color:var(--key);display:block;font-size:17px;margin:15px 0 3px}
+.pad{margin:auto;justify-content:center;gap:9px}
+.pad button:not(#zero){background:var(--key);color:#16151a;min-width:111px}
+.pad button:hover{filter:brightness(1.1)}
+.pad button:disabled{opacity:.5;cursor:default}
+#more svg{transform:rotate(180deg)}
+.demo-read{max-width:605px;margin:0 auto 23px}
+.slider-mark{display:none}
+.bindings{margin:18px 0 0}
+.bindings div{display:grid;grid-template-columns: minmax(160px,.9fr) 2fr;gap:18px;padding:13px 0}
+.bindings div+div{border-top:1px solid var(--hair)}
+dt{font-weight:700;color:var(--key)}
+dd{margin:0}
+.remote-map{display:grid;grid-template-columns:166px 1fr;align-items:center;gap:28px;margin-top:12px}
+.remote-map img{display:block;max-width:100%;height:auto;transform:rotate(8deg);width:130px;margin-inline:auto}
+.remote-map .bindings{margin:0}
+#zoom{width:max-content;max-width:96vw;max-height:95dvh;padding:13px 18px 20px;overflow:auto;border:1px solid #ffffff24;border-radius:16px;background:#121315;color:white}
+#zoom::backdrop{background:#000d}
+.zoom-tools{position:sticky;top:-13px;justify-content:space-between;padding-bottom:11px;background:#121315;z-index:3;font-size:15px}
+.zoom-tools button{width:40px;height:40px;justify-content:center;padding:0;color:var(--key)}
+.zoom-body{width:min(87vw,930px);margin:auto}
+.zoom-body:has(.phone){width:min(80vw,430px)}
+.zoom-body .receiver:not(.opt){max-width:min(84vw,90dvh,708px)}
+.zoom-body:has(.receiver:not(.opt)){width:min(84vw,90dvh,708px)}
+.zoom-body .phone{border-radius:10px}
+@media(max-width:1050px){
+ .guide-layout{grid-template-columns:176px minmax(0,1fr);gap:23px}
+ .pair{gap:18px}.index a{padding:9px;gap:10px}.prose p,.step details p,.bindings{font-size:16px}
+ .intro p:last-child{font-size:17px}.remote-map{grid-template-columns:122px 1fr}
+}
+@media(max-width:930px){
+ .guide-layout{display:block;margin-top:0}
+ .tutorial{background:var(--base)}.intro{padding:30px 0 26px}.intro h1{font-size:42px}
+ .quick{align-items:stretch;flex-direction:column}.intro p:last-child{font-size:17px}
+ .js aside{position:sticky;top:0;background:var(--base);padding:9px 0;border-bottom:1px solid var(--hair);z-index:3}
+ .index p{margin-top:16px}.js .index p{display:none}.index{position:relative;top:0}
+ .index nav{grid-template-columns:1fr 1fr}
+ .js .index nav{display:none}.js .index nav.active{display:grid;position:absolute;background:#17181b;border-radius:14px;box-shadow:0 16px 26px #0009;top:100%;padding:9px 4px;left:0;right:0;max-height:70vh;overflow:auto}
+ #jump{min-height:44px;width:100%;justify-content:space-between;padding:0 15px;gap:9px;font-size:16px;background:#18191a;color:var(--key);font-weight:700;border:1px solid var(--hair);border-radius:9px}
+ #jump span{margin-inline-end:auto}
+ .context{margin-top:22px}.step{scroll-margin-top:55px;padding:29px 0 32px}.pane{scroll-margin-top:76px}
+ .step-head{gap:12px;margin-bottom:17px}.step-head span{height:30px;font-size:18px}
+}
+@media(max-width:690px){
+ .intro{display:block;padding:22px 0 23px}.intro:before{left:0;top:0;height:65%;width:50%;opacity:.09}
+ .intro .eyebrow{font-size:14px}.intro h1{font-size:36px}
+ .intro p:last-child{font-size:16px}.quick{flex-direction:row;margin-top:19px;gap:8px}.quick button{font-size:14px;min-height:42px;padding:0 12px}
+ .context{font-size:14px}.index a{font-size:14px;gap:8px;padding:8px}
+ .pair{grid-template-columns:100%;gap:18px}.prose p,.bindings,.step details p,.readout{font-size:16px;line-height:1.92}
+ .step-head h2{font-size:24px}.step-head{gap:10px}.prose h3{font-size:19px}
+ .selectors{width:100%;gap:1px;margin-bottom:18px}.selectors button{font-size:14px;padding:4px 6px;flex:1}
+ #measure0 figure,#measure1 figure,#measure2 figure,#opt0 figure,#opt1 figure{width:100%}
+ .bindings div{display:block;padding:12px 0}.bindings dt{margin-bottom:4px}
+ .remote-map{grid-template-columns:1fr}.remote-map>div{display:none}
+ .remote-map .bindings div{display:grid;grid-template-columns:104px 1fr;gap:8px}.remote-map dt{font-size:14px}
+ .readout{padding:12px 14px}.pad{gap:6px}.pad button,.pad button:not(#zero){min-width:0;padding:0 12px;flex-grow:1;font-size:14px}
+ .sim-title{font-size:17px;gap:6px}.sim-title span{font-size:13px}
+ .canvas,.canvas:has(.receiver){padding:9px}.phone-fig .canvas{padding:0}#sim{padding:15px 10px}
+ .enlarge{font-size:13px}.zoom-body{width:86vw}#zoom{padding:8px 12px 15px}.zoom-tools{top:-8px}
+}
+@media(max-width:370px){.selectors button,.index a{font-size:13px}.index a{padding:5px 2px}.pad button,.pad button:not(#zero){padding:0 8px}.quick button{padding:0 8px}}
+
+
+@media(min-width:931px){#jump{display:none}.index{max-height:calc(100vh - 40px);overflow-y:auto}}
+@media(max-width:690px){.tutorial .top{min-height:68px}.step:first-of-type{padding-top:22px}.intro{padding:18px 0}.intro h1{margin:4px 0 8px}.intro p:last-child{font-size:15.5px}.quick{margin-top:13px}.context{font-size:13px;margin-top:15px}}
+#zoom{max-height:96vh;max-height:96dvh;padding:0 10px 10px}
+.zoom-tools{top:0;gap:8px;padding:6px 0}
+.zoom-tools span{flex:1;padding-inline-start:4px;line-height:1.5}
+.zoom-tools button{border:1px solid var(--hair);border-radius:9px}
+.zoom-view{overflow:auto;max-height:80vh;max-height:80dvh;max-width:92vw;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}
+#zoom.bigger .zoom-body{width:min(174vw,1680px)}
+#zoom.bigger .zoom-body:has(.phone){width:min(160vw,780px)}
+#zoom.bigger .zoom-body:has(.receiver:not(.opt)){width:min(168vw,1250px)}
+#zoom.bigger .receiver:not(.opt){max-width:none}
+@media print{
+ @page{size:A4;margin:14mm}
+ :root{color-scheme:light;--base:white;--text:#111;--sub:#333;--key:#62420b;--hair:#ccc}
+ header,footer,.quick,.selectors,.sim-title,.pad,aside,.enlarge,dialog,.inline,.intro:before,.step summary svg,.remote-map>div,.demo-read+div,.context:after{display:none!important}
+ body.tutorial,.tutorial main{background:white;color:#141414}
+ .tutorial .shell{width:100%;max-width:none}
+ .intro,.guide-layout,.step,.single,.remote-map{display:block;margin:0;padding:0}
+ .step,.intro{padding:12px 0}.intro h1{font-size:28px}.intro p:last-child,.prose p,.step details p,summary,.bindings,.readout,.step-head h2,#sim output,.context,.hint,.prose .hint{font-size:12pt!important;line-height:1.65;color:#191919;margin:5px 0}
+ .context{padding-inline-start:10px}.step-head{margin-bottom:9px}.step-head h2{font-size:17pt!important;font-weight:700}.step-head span{width:28px;height:28px}
+ .prose strong,.readout strong,.step a,.bindings dt,.prose h3{color:#614720!important}
+ .pane[hidden],.pane{display:block!important;margin-bottom:1em}.pair{display:grid;grid-template-columns:1fr 45%;gap:15px}
+ .phone-pair{grid-template-columns:1fr 31%}.step-head,.prose,.step summary{break-after:avoid}.step details,.bindings div,.pane,.pair,figure,#sim{break-inside:avoid}
+ .panel,.receiver,.link-pic,.phone,.step-head span,kbd{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .canvas,.canvas:has(.receiver),#sim,.phone-fig .canvas{border:0;box-shadow:none;background:none;padding:0}
+ figcaption{color:#222;font-size:10pt;min-height:0}.receiver,.link-pic,.canvas>.panel{filter:none}
+ .step details{padding:0;margin:0}.step summary{padding:8px 0 0}.step .bindings div{display:grid;grid-template-columns:30% 1fr;gap:12px;padding:8px 0}.step .bindings{margin:10px 0}
+ kbd{color:#111;border:1px solid #aaa}.readout{padding:0}
+ .step .switch .pane figure{max-width:80%!important}.step .switch .pair figure{max-width:100%!important}
+}
+
+</style>
+</head>
+<body class="tutorial" id="top">
+<svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mount" viewBox="0 0 122 66"><path fill="var(--key)" d="M78 2H97L98 11H65ZM46 24H99L106 28V31H34ZM14 44H108L115 48L116 51H2Z"/><path fill="var(--deep)" d="M61 14H98L99 21H50ZM30 34H107L108 41H18ZM1 54H117L120 63H1Z"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12.5" height="13" rx="2.5"/><path d="M5 16H4.5A2.5 2.5 0 0 1 2 13.5v-9A2.5 2.5 0 0 1 4.5 2h9A2.5 2.5 0 0 1 16 4.5V5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2q3 2 8.2 3v6c0 5.4-3.8 8.5-8.2 11-4.4-2.5-8.2-5.6-8.2-11V5Q9 4 12 2Z"/><path d="m8.4 11.8 2.4 2.4 4.8-5"/></symbol>
+<symbol id="terminal" viewBox="0 0 24 24"><rect x="1.5" y="3" width="21" height="18" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></symbol>
+<symbol id="arrows" viewBox="0 0 24 24"><path d="M21 4v6h-6M3 20v-6h6M3.4 9A9 9 0 0 1 20.7 9.4M20.6 15A9 9 0 0 1 3.3 14.6"/></symbol>
+<symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M5 6l1 14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-14m-9 4v7m4-7v7"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24"><path d="M2 12 12 2h9v9L11 21a2 2 0 0 1-3 0l-6-6q-1.5-1.5 0-3Z"/><circle cx="16" cy="7" r="1.2"/></symbol>
+
+<symbol id="waves" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-12v14m4-9v4"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h12"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="large" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M3 4q4-1 9 2 5-3 9-2v15q-4-1-9 2-5-3-9-2ZM12 6v15"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="adjust" viewBox="0 0 24 24"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM18 11h1"/></symbol>
+</svg>
+<a class="skip" href="#main">انتقل للمحتوى</a>
+<header><div class="shell top"><a class="wordmark" href="../" aria-label="طويق، الرئيسية">
+    <svg class="cliff" aria-hidden="true"><use href="#mount"/></svg>
+    <div><svg viewBox="5 -763 2230 1032" aria-hidden="true" focusable="false"><path fill="currentColor" d="M390 -25V-203C350 -227 290 -265 290 -276C290 -286 339 -287 354 -287C511 -287 603 -170 612 1C547 42 397 82 293 82C172 82 51 44 51 -87C51 -126 61 -181 78 -244H57C35 -182 8 -73 8 20C8 215 128 266 263 266C378 266 499 227 584 168C621 75 638 -6 638 -113C638 -379 534 -451 442 -451C318 -451 253 -322 253 -194C253 -123 273 -53 331 -25ZM599 -605C600 -606 600 -619 599 -620L515 -704L440 -629L365 -704L280 -619V-606L365 -521L440 -596L515 -521ZM331 -25C395 11 491 27 594 27C734 27 885 -2 979 -47C984 -49 998 -56 1002 -58L1049 -184C1064 -224 1071 -265 1070 -306L1093 -362L1005 -487H985L915 -321C957 -288 998 -251 1038 -205C912 -181 787 -157 658 -157C548 -157 445 -171 390 -203H331ZM1065 170C1066 169 1066 156 1065 155L981 71L906 146L831 71L746 156V169L831 254L906 179L981 254ZM1256 -287C1357 -287 1472 -249 1472 -123V13C1422 72 1261 111 1108 118V138L1324 247C1430 118 1506 31 1506 -156C1506 -362 1414 -460 1323 -460C1226 -460 1130 -362 1130 -177C1130 -104 1145 -51 1199 -25H1258V-203C1208 -233 1158 -262 1158 -272C1158 -282 1219 -287 1256 -287ZM1812 -403C1827 -439 1834 -477 1834 -516V-518L1870 -560L1816 -760H1796L1721 -654L1741 -242C1711 -206 1684 -171 1660 -143C1500 -140 1342 -154 1258 -203H1199V-25C1285 23 1420 42 1561 42C1770 42 1993 1 2094 -47C2108 -54 2126 -62 2146 -72L2210 -203C2272 -331 2197 -460 2060 -460C1944 -460 1846 -367 1767 -273L1760 -276ZM1987 -298C2089 -298 2130 -248 2171 -218C2031 -171 1856 -152 1709 -145C1767 -219 1859 -298 1987 -298Z"/></svg><span dir="ltr">TUWAIQ</span></div></a>
+<nav id="nav" aria-label="القائمة الرئيسية"><a href="../">الرئيسية</a><a href="../#install">التثبيت والتحديث</a><a href="../sync/" aria-current="page">أوتو تايم شفت</a><a href="../#help">الأسئلة الشائعة</a></nav>
+<div class="tools"><div class="themes" role="group" aria-label="لون الصفحة" hidden>
+      <button data-theme="gold" aria-pressed="true"><i></i>ذهبي</button>
+      <button data-theme="silver" aria-pressed="false"><i></i>فضي</button>
+    </div>
+    <a dir="ltr" class="repo" href="https://github.com/ZEO9/tuwaiq" aria-label="مستودع طويق على GitHub">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.33 23.3c.6.12.8-.25.8-.56v-2.25c-3.31.73-4.01-1.41-4.01-1.41-.54-1.36-1.32-1.72-1.32-1.72-1.08-.74.08-.72.08-.72 1.19.08 1.82 1.23 1.82 1.23 1.07 1.82 2.8 1.29 3.49.98.11-.77.42-1.3.76-1.59-2.64-.3-5.41-1.32-5.41-5.88 0-1.29.46-2.36 1.22-3.19-.12-.31-.53-1.52.11-3.16 0 0 1-.32 3.27 1.22a11.2 11.2 0 0 1 5.95 0c2.28-1.54 3.27-1.22 3.27-1.22.65 1.64.24 2.85.12 3.16.76.83 1.22 1.9 1.22 3.19 0 4.57-2.78 5.57-5.42 5.87.43.37.81 1.11.81 2.25v3.24c0 .31.21.69.81.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span>
+    </a>
+  <button id="menu-key" type="button" aria-label="القائمة" aria-controls="nav" aria-expanded="false" hidden><svg class="icon" aria-hidden="true"><use href="#menu"/></svg><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+</div></header>
+<main id="main">
+ <div class="shell">
+ <div class="intro">
+ <div><p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#waves"/></svg> مزامنة طويق <i></i> <bdi dir="ltr">Auto Time Shift</bdi></p>
+ <h1>أوتو تايم شفت</h1>
+ <p>شاهد الهدف واسمع تعليقك المفضّل في نفس اللحظة. يقارن طويق صوت الملعب في البثّين، ثم يؤخّر الصوت أو الصورة تلقائيًا.</p></div>
+ <div class="quick"><button type="button" id="share-key" hidden><svg class="icon" aria-hidden="true"><use href="#share"/></svg>نسخ رابط الدليل</button>
+ <button type="button" id="print-key" hidden><svg class="icon" aria-hidden="true"><use href="#print"/></svg>طباعة</button></div></div>
+ <div class="guide-layout">
+ <aside><div class="index"><button type="button" id="jump" aria-controls="toc" aria-expanded="false" hidden><svg class="icon" aria-hidden="true"><use href="#book"/></svg><span>خطوات الشرح</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+ <p>خطوات الشرح</p><nav id="toc" aria-label="فهرس الدليل"><a href="#open"><b>١</b>فتح المزامنة</a><a href="#connect"><b>٢</b>ربط المصدر</a><a href="#phone"><b>٣</b>إضافة محطة</a><a href="#listen"><b>٤</b>تجربة الصوت</a><a href="#sync"><b>٥</b>بدء المزامنة</a><a href="#timing"><b>٦</b>ضبط التوقيت</a><a href="#controls"><b>٧</b>الريموت</a><a href="#options"><b>٨</b>الخيارات</a><a href="#help"><b>؟</b>حلّ المشاكل</a></nav></div></aside>
+ <div class="chapters">
+ <p class="context">الإصدار <bdi>1.20261221.68</bdi> · لقطات الجوال ببيانات تجريبية، وشاشات الرسيفر أمثلة توضيحية.</p><section class="step" id="open" aria-labelledby="title1">
+ <div class="step-head"><span>١</span><h2 id="title1">افتح مزامنة طويق</h2></div>
+ <div class="pair"><div class="prose"><p>شغّل قناة فضائية مباشرة وارفع كتم الصوت. أوقف أي تايم شفت نشط أو دائم.</p>
+ <p>افتح قائمة الإضافات السريعة <bdi>Extensions</bdi> واختر <strong>مزامنة طويق</strong> <bdi>(Tuwaiq Sync)</bdi>. تقدر تفتحها أيضًا من زر <kbd class="key">AUDIO</kbd> إذا ظهر الخيار.</p>
+ <p>طويق ما يجي معه محطات. جهّز رابطًا صوتيًا مباشرًا لنفس المباراة من مصدر مسموح لك باستخدامه.</p>
+ <a class="inline" href="#listen">عندي محطات جاهزة <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div><figure class=""><div class="canvas"><div class="receiver blank"><img src="sync_stations.png" width="708" height="622" alt="">
+ <b class="rs-count" dir="ltr"></b><b class="rs-head">المحطات</b>
+ <div class="rs-rows"></div><span class="empty">أضف محطة للبدء</span>
+ <span class="rs-note">الأزرق للاستيراد من وحدة التخزين</span><b class="rs-main">الأصفر &nbsp; الجوال</b><b class="rs-listen"></b>
+ <b class="rs-opt">خيارات &nbsp; MENU</b></div></div>
+ <figcaption><span>قائمة المحطات قبل إضافة أول مصدر</span><button type="button" class="enlarge" hidden aria-label="تكبير الصورة، قائمة المحطات قبل إضافة أول مصدر"><svg class="icon" aria-hidden="true"><use href="#large"/></svg>تكبير</button></figcaption></figure></div><details><summary>ما لقيت «مزامنة طويق»<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>تأكّد أنك ثبّت السكن مع المزامنة وفعّلت طويق. تحتاج المزامنة إلى <bdi>Python 3.8</bdi> أو أحدث، ومعالج ومكتبات متوافقة ودعم <bdi>DVB</bdi> و<bdi>ALSA</bdi>. بعض الأجهزة تدعم السكن وحده. <a href="../#advanced">افحص توافق جهازك</a>. إذا فتحت إعدادات طويق، اتبع لون الزر المكتوب بجوار المزامنة، فهو يختلف حسب صورة الرسيفر.</p></details></section><section class="step" id="connect" aria-labelledby="title2">
+ <div class="step-head"><span>٢</span><h2 id="title2">اربط مصدر الصوت</h2></div>
+ <div class="single"><div class="prose"><p>اختر طريقة واحدة لإضافة المحطة.</p></div></div><div class="switch"><div class="selectors" role="group" aria-label="طريقة الربط" hidden><button type="button" aria-pressed="true" aria-controls="source0">عن طريق الجوال</button><button type="button" aria-pressed="false" aria-controls="source1">USB أو هارد</button></div><div class="pane" id="source0"><div class="pair"><div class="prose"><p>من قائمة المحطات اضغط <kbd class="yellow">الأصفر</kbd> لفتح <strong>إدارة الصوتيات</strong>. وصّل الجوال بنفس شبكة الرسيفر وامسح الرمز الظاهر على التلفزيون بكاميرا جوالك.</p>
+ <p>الرمز صالح لدقيقتين. اضغط <kbd class="green">الأخضر</kbd> لرمز جديد. خلّ النافذة مفتوحة لين تحفظ المحطة. تنتهي الجلسة بعد ١٥ دقيقة أو عند إغلاق النافذة.</p>
+ <p class="hint">استخدم شبكة منزلية موثوقة. اتصال الجوال بالرسيفر محلي وغير مشفّر. لا تشارك رمز الربط أو روابطك الخاصة.</p></div>
+ <figure class=""><div class="canvas"><div class="link-pic"><img src="sync_connect.png" alt="نافذة إدارة الصوتيات على التلفزيون" width="1472" height="752" loading="lazy"><b>مكان رمز الربط</b></div></div>
+ <figcaption><span>امسح الرمز من تلفزيونك</span><button type="button" class="enlarge" hidden aria-label="تكبير الصورة، امسح الرمز من تلفزيونك"><svg class="icon" aria-hidden="true"><use href="#large"/></svg>تكبير</button></figcaption></figure></div></div><div class="pane" id="source1"><div class="pair"><div class="prose"><p>ضع ملف <bdi>CFG</bdi> أو <bdi>M3U</bdi> أو <bdi>TXT</bdi> في المجلد الرئيسي للفلاشة أو الهارد، ثم وصّله بالرسيفر.</p>
+ <p>اضغط <kbd class="blue">الأزرق</kbd> في قائمة المحطات. اختر الملف واضغط <kbd class="key">OK</kbd> للاستيراد. انتظر ظهور عدد المحطات المستوردة.</p>
+ <p>إعادة استيراد الملف نفسه تستبدل قائمته. احتفظ بنسخة منه قبل التجديد.</p><a class="inline" href="#listen">انتقل لتجربة الصوت <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+ <figure class=""><div class="canvas"><div class="receiver usb"><img src="sync_stations.png" width="708" height="622" alt="">
+ <b class="rs-count" dir="ltr">1 / 1</b><b class="rs-head">استيراد قائمة</b>
+ <div class="rs-rows"><div><small>01</small><bdi>USB · M3U · 2 KB · F3C8A2</bdi></div></div>
+ <span class="rs-note">اختر ملفًا للاستيراد</span><b class="rs-main">استيراد <bdi>OK</bdi></b><b class="rs-listen"></b>
+ <b class="rs-opt">رجوع &nbsp; EXIT</b></div></div>
+ <figcaption><span>استيراد قائمة من وحدة تخزين</span><button type="button" class="enlarge" hidden aria-label="تكبير الصورة، استيراد قائمة من وحدة تخزين"><svg class="icon" aria-hidden="true"><use href="#large"/></svg>تكبير</button></figcaption></figure></div></div></div></section><section class="step" id="phone" aria-labelledby="title3">
+ <div class="step-head"><span>٣</span><h2 id="title3">أضف محطة بالجوال</h2></div>
+ <div class="single"><div class="prose"><p>هذه شاشات الجوال بالترتيب. اضغط على كل مرحلة عشان تشوف وين تكتب البيانات.</p></div></div><div class="switch"><div class="selectors" role="group" aria-label="شاشات إضافة محطة" hidden><button type="button" aria-pressed="true" aria-controls="mobile0">١. إضافة</button><button type="button" aria-pressed="false" aria-controls="mobile1">٢. مجموعة</button><button type="button" aria-pressed="false" aria-controls="mobile2">٣. محطة</button></div><div class="pane" id="mobile0"><div class="pair phone-pair"><div class="prose"><h3>افتح «إضافة» على الجوال</h3><p>بعد الربط، اضغط <strong>إضافة</strong> ثم <strong>مجموعة</strong>. المجموعة تجمع محطاتك تحت اسم واحد، مثل «المباراة».</p><p>إذا عندك مجموعة جاهزة، اختر «محطة» وانتقل مباشرة لإدخال رابط الصوت.</p></div><figure class="phone-fig"><div class="canvas"><img class="phone" src="phone-add.png" loading="lazy" width="780" height="1368" alt="قائمة الإضافة على الجوال"></div>
+ <figcaption><span>قائمة الإضافة على الجوال</span><button type="button" class="enlarge" hidden aria-label="تكبير الصورة، قائمة الإضافة على الجوال"><svg class="icon" aria-hidden="true"><use href="#large"/></svg>تكبير</button></figcaption></figure></div></div><div class="pane" id="mobile1"><div class="pair phone-pair"><div class="prose"><h3>سمِّ المجموعة واحفظها</h3><p>اكتب «المباراة» في خانة اسم المجموعة، ثم اضغط <strong>حفظ</strong>. بعد ظهور المجموعة افتح «إضافة» مرة ثانية واختر «محطة».</p></div><figure class="phone-fig"><div class="canvas"><img class="phone" src="phone-group.png" loading="lazy" width="780" height="1368" alt="حفظ مجموعة باسم المباراة"></div>
+ <figcaption><span>حفظ مجموعة باسم المباراة</span><button type="button" class="enlarge" hidden aria-label="تكبير الصورة، حفظ مجموعة باسم المباراة"><svg class="icon" aria-hidden="true"><use href="#large"/></svg>تكبير</button></figcaption></figure></div></div><div class="pane" id="mobile2"><div class="pair phone-pair"><div class="prose"><h3>أضف رابط المعلّق</h3><p>اكتب اسمًا مثل «التعليق العربي»، واختر مجموعة «المباراة». الصق <strong>رابط البث</strong> الصوتي المباشر من مزوّدك. شعار المحطة اختياري.</p>
+ <p>اضغط <strong>حفظ</strong> وانتظر تأكيد الحفظ. اضغط <kbd class="key">EXIT</kbd> من الريموت لإغلاق الربط وتحديث المحطات على الرسيفر.</p><p class="hint">استخدم رابط الصوت بصيغة <bdi>HTTP</bdi> أو <bdi>HTTPS</bdi>. رابط صفحة المشاهدة قد لا يشغّل الصوت.</p></div><figure class="phone-fig"><div class="canvas"><img class="phone" src="phone-station.png" loading="lazy" width="780" height="1368" alt="بيانات المحطة قبل الحفظ"></div>
+ <figcaption><span>بيانات المحطة قبل الحفظ</span><button type="button" class="enlarge" hidden aria-label="تكبير الصورة، بيانات المحطة قبل الحفظ"><svg class="icon" aria-hidden="true"><use href="#large"/></svg>تكبير</button></figcaption></figure></div></div></div><details><summary>عندي ملف قائمة على الجوال<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>اختر «إضافة» ثم «استيراد أو تجديد قائمة» ثم «قائمة جديدة». سمِّ المجموعة الجديدة، واختر ملف <bdi>CFG</bdi> أو <bdi>M3U</bdi> أو <bdi>TXT</bdi> حتى ٢ ميجابايت، واضغط «متابعة». التجديد يستبدل المصدر كاملًا. بعد الحفظ اضغط <kbd class="key">EXIT</kbd> من الريموت لإغلاق جلسة الجوال.</p></details></section><section class="step" id="listen" aria-labelledby="title4">
+ <div class="step-head"><span>٤</span><h2 id="title4">جرّب صوت المعلّق</h2></div>
+ <div class="pair"><div class="prose"><p>ارجع لقائمة المحطات. تنقّل بين المجموعات بالسهمين يمين ويسار، وبين المحطات بالسهمين فوق وتحت.</p>
+ <p>حدّد المحطة واضغط <kbd class="green">الأخضر</kbd> للاستماع لمدة تصل إلى ١٥ ثانية. تأكّد أنك تسمع <strong>نفس المباراة</strong> وأن صوت الملعب واضح في المصدرين.</p>
+ <p>اضغط <kbd class="red">الأحمر</kbd> لإيقاف التجربة مبكرًا. إذا سمعت مباراة ثانية، غيّر المحطة وجرّب من جديد.</p></div><figure class=""><div class="canvas"><div class="receiver sound"><img src="sync_stations.png" width="708" height="622" alt="">
+ <b class="rs-count" dir="ltr">1 / 3</b><b class="rs-head">المباراة</b>
+ <div class="rs-rows"><div><small>01</small>التعليق العربي</div><div><small>02</small>صوت الملعب</div><div><small>03</small>التعليق الإنجليزي</div></div>
+ <span class="rs-note">الأصفر للجوال   ·   الأزرق للاستيراد</span><b class="rs-main">مزامنة <bdi>OK</bdi></b><b class="rs-listen">الأخضر &nbsp; استماع 15 ث</b>
+ <b class="rs-opt">خيارات &nbsp; MENU</b></div></div>
+ <figcaption><span>اختيار محطة التعليق العربي</span><button type="button" class="enlarge" hidden aria-label="تكبير الصورة، اختيار محطة التعليق العربي"><svg class="icon" aria-hidden="true"><use href="#large"/></svg>تكبير</button></figcaption></figure></div></section><section class="step" id="sync" aria-labelledby="title5">
+ <div class="step-head"><span>٥</span><h2 id="title5">ابدأ المزامنة</h2></div>
+ <div class="single"><div class="prose"><p>والمحطة محدّدة، اضغط <kbd class="key">OK</kbd> مرة واحدة. يطابق طويق صوت الملعب في المصدرين. انتظر حتى ٩٠ ثانية أثناء اللعب.</p>
+ <p>علامة النجاح هي <strong>تمت المزامنة</strong>. ممكن يمرّ الشريط بمراحل «يسمع»، «يبحث»، «يتحقق»، ثم «يجهّز البث».</p></div></div><div class="switch"><div class="selectors" role="group" aria-label="حالة القياس" hidden><button type="button" aria-pressed="true" aria-controls="measure0">أثناء القياس</button><button type="button" aria-pressed="false" aria-controls="measure1">عند النجاح</button><button type="button" aria-pressed="false" aria-controls="measure2">عند التعذّر</button></div><div class="pane" id="measure0"><figure class=""><div class="canvas"><div class="panel"><img alt="" width="780" height="216" src="sync_panel.png">
+ <b class="station">التعليق العربي</b><b class="state">يبحث</b><b class="source">القناة</b>
+ <span class="dir">التأخير</span><b class="lag">—</b><b class="score" dir="ltr">—</b>
+ <i class="meter"></i><span class="caption">جارٍ مطابقة الصوت مع البث</span></div></div>
+ <figcaption><span>طويق يطابق الصوت مع البث</span><button type="button" class="enlarge" hidden aria-label="تكبير الصورة، طويق يطابق الصوت مع البث"><svg class="icon" aria-hidden="true"><use href="#large"/></svg>تكبير</button></figcaption></figure></div><div class="pane" id="measure1"><figure class=""><div class="canvas"><div class="panel"><img alt="" width="780" height="216" src="sync_panel.png">
+ <b class="station">التعليق العربي</b><b class="state">تمت المزامنة</b><b class="source">المحطة</b>
+ <span class="dir">تأخير الصورة</span><b class="lag">2.500 ث</b><b class="score" dir="ltr">98 / 98</b>
+ <i class="meter full"></i><span class="caption">عدّل التوقيت بالسهمين بمقدار نصف ثانية</span></div></div>
+ <figcaption><span>مثال على نجاح المزامنة</span><button type="button" class="enlarge" hidden aria-label="تكبير الصورة، مثال على نجاح المزامنة"><svg class="icon" aria-hidden="true"><use href="#large"/></svg>تكبير</button></figcaption></figure></div><div class="pane" id="measure2"><figure class=""><div class="canvas"><div class="panel"><img alt="" width="780" height="216" src="sync_panel.png">
+ <b class="station">التعليق العربي</b><b class="state">لم يتطابق</b><b class="source">القناة</b>
+ <span class="dir">التأخير</span><b class="lag">—</b><b class="score" dir="ltr">—</b>
+ <i class="meter"></i><span class="caption">الأخضر لإعادة المحاولة أو الأزرق لاختيار محطة أخرى</span></div></div>
+ <figcaption><span>أعد القياس أثناء اللعب</span><button type="button" class="enlarge" hidden aria-label="تكبير الصورة، أعد القياس أثناء اللعب"><svg class="icon" aria-hidden="true"><use href="#large"/></svg>تكبير</button></figcaption></figure></div></div><p class="readout"><strong><bdi>98 / 98</bdi></strong> أعلى درجة ثقة في تطابق الصوت وقت القياس. ممكن ينقطع مصدر المعلّق بعدها حتى لو كانت الثقة كاملة. <a href="#help">حلّ انقطاع الصوت</a></p></section><section class="step" id="timing" aria-labelledby="title6">
+ <div class="step-head"><span>٦</span><h2 id="title6">اضبط فرق التوقيت</h2></div>
+ <div class="single"><div class="prose"><p>إذا احتجت تعديلًا بعد ظهور «تمت المزامنة»، راقب ركلة أو صافرة واضحة. كل ضغطة تغيّر التوقيت نصف ثانية. انتظر استقرار المزامنة قبل تكرار الضغطة.</p>
+ <p><strong>المعلّق يسبق اللقطة؟</strong> اضغط يسار لتأخير الصوت بالنسبة للصورة.</p>
+ <p><strong>اللقطة تسبق المعلّق؟</strong> اضغط يمين لتأخير الصورة بالنسبة للصوت.</p></div></div><div id="sim"><div class="sim-title"><svg class="icon" aria-hidden="true"><use href="#adjust"/></svg>جرّب التوقيت هنا<span>محاكاة فقط</span></div>
+ <div class="demo-read" aria-hidden="true"><div class="panel"><img alt="" width="780" height="216" src="sync_panel.png">
+ <b class="station">التعليق العربي</b><b class="state">تمت المزامنة</b><b class="source">المحطة</b>
+ <span class="dir">تأخير الصورة</span><b class="lag">0.500 ث</b><b class="score" dir="ltr">98 / 98</b>
+ <i class="meter full"></i><span class="caption">عدّل التوقيت بالسهمين بمقدار نصف ثانية</span></div></div>
+
+ <div class="pad" dir="ltr"><button type="button" id="less" aria-label="يسار، تأخير الصوت نصف ثانية"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> يسار</button><button type="button" id="zero" aria-label="إعادة التوقيت إلى صفر">تصفير</button><button type="button" id="more" aria-label="يمين، تأخير الصورة نصف ثانية">يمين <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+ <output id="result" aria-live="polite">تأخير الصورة بمقدار ٠٫٥ ثانية</output></div><p class="readout">إذا كان طويق يؤخّر الصورة، فالضغط يسار يقلّل هذا التأخير أولًا. بعد الصفر يبدأ تأخير الصوت. والعكس عند الضغط يمين. التغييرات في المثال هنا ما تؤثر على رسيفرك.</p></section><section class="step" id="controls" aria-labelledby="title7">
+ <div class="step-head"><span>٧</span><h2 id="title7">تحكّم أثناء المشاهدة</h2></div>
+ <div class="single"><div class="prose"><p>هذه وظائف الأزرار <strong>وقت ظهور شريط المزامنة</strong>. تختلف عن أزرار قائمة المحطات.</p></div></div><div class="remote-map"><div><img src="remote.svg" width="210" height="540" loading="lazy" alt="ريموت توضيحي بأزرار الألوان والأسهم"></div><dl class="bindings"><div><dt><kbd class="key">OK</kbd> أو <kbd class="key">INFO</kbd></dt><dd>إخفاء الشريط مع استمرار المزامنة عند فتحها من البث المباشر.</dd></div><div><dt><kbd class="yellow">الأصفر</kbd></dt><dd>التبديل بين صوت المحطة وصوت القناة.</dd></div><div><dt><kbd class="green">الأخضر</kbd></dt><dd>قياس فرق التوقيت من جديد.</dd></div><div><dt><kbd class="blue">الأزرق</kbd></dt><dd>الرجوع إلى قائمة المحطات لاختيار معلّق آخر.</dd></div><div><dt><kbd class="red">الأحمر</kbd> أو <kbd class="key">EXIT</kbd></dt><dd>إيقاف المزامنة والعودة لصوت القناة.</dd></div></dl></div><p class="readout"><strong>لإظهار الشريط من جديد</strong> افتح «مزامنة طويق» من البث المباشر، أو اضغط <kbd class="key">INFO</kbd> إذا كانت صورتك تدعم هذا الاختصار.</p></section><section class="step" id="options" aria-labelledby="title8">
+ <div class="step-head"><span>٨</span><h2 id="title8">خصّص خيارات المزامنة</h2></div>
+ <div class="single"><div class="prose"><p>من <strong>قائمة المحطات</strong> اضغط <kbd class="key">MENU</kbd>. انتقل بالسهمين فوق وتحت، وغيّر القيم بيمين ويسار أو <kbd class="key">OK</kbd>. اضغط <kbd class="green">الأخضر</kbd> للحفظ أو <kbd class="red">الأحمر</kbd> للإلغاء.</p></div></div><div class="switch"><div class="selectors" role="group" aria-label="عرض خيارات المزامنة" hidden><button type="button" aria-pressed="true" aria-controls="opt0">الخيارات الأولى</button><button type="button" aria-pressed="false" aria-controls="opt1">باقي الخيارات</button></div><div class="pane" id="opt0"><figure class=""><div class="canvas"><div class="receiver opt "><img src="sync_options.png" width="908" height="514" alt="" loading="lazy"><div class="rs-rows"><div><span>إعادة المزامنة تلقائيًا</span><b><bdi>تشغيل</bdi></b></div><div><span>مستوى صوت المحطة</span><b><bdi>30%</bdi></b></div><div><span>استعادة التأخير عند العودة</span><b><bdi>إيقاف</bdi></b></div></div><span class="op-note">1/5 &nbsp; إعادة القياس عند عودة بث المحطة.</span></div></div>
+ <figcaption><span>أول ثلاثة خيارات في القائمة</span><button type="button" class="enlarge" hidden aria-label="تكبير الصورة، أول ثلاثة خيارات في القائمة"><svg class="icon" aria-hidden="true"><use href="#large"/></svg>تكبير</button></figcaption></figure></div><div class="pane" id="opt1"><figure class=""><div class="canvas"><div class="receiver opt end"><img src="sync_options.png" width="908" height="514" alt="" loading="lazy"><div class="rs-rows"><div><span>استعادة التأخير عند العودة</span><b><bdi>إيقاف</bdi></b></div><div><span>رفع صوت المعلّق الخافت</span><b><bdi>تشغيل</bdi></b></div><div><span>عزل صوت القناة</span><b><bdi>تلقائي</bdi></b></div></div><span class="op-note">5/5 &nbsp; التلقائي لكل الأجهزة. الخياران الآخران لجهاز Duo 4K SE.</span></div></div>
+ <figcaption><span>انزل إلى آخر القائمة</span><button type="button" class="enlarge" hidden aria-label="تكبير الصورة، انزل إلى آخر القائمة"><svg class="icon" aria-hidden="true"><use href="#large"/></svg>تكبير</button></figcaption></figure></div></div><dl class="bindings"><div><dt>إعادة المزامنة تلقائيًا</dt><dd>مفعّلة افتراضيًا. يعيد طويق قياس الفرق عند عودة بث المحطة.</dd></div><div><dt>مستوى صوت المحطة</dt><dd>يبدأ عند ٣٠٪. عدّله من ١٠٪ إلى ١٠٠٪ دون تغيير مستوى صوت التلفزيون.</dd></div><div><dt>استعادة التأخير عند العودة</dt><dd>اختياري. يستعيد آخر توقيت مؤكد لنفس القناة والمحطة والبرنامج خلال ٣٠ دقيقة في الجلسة نفسها.</dd></div><div><dt>رفع صوت المعلّق الخافت</dt><dd>يرفع الكلام الهادئ تدريجيًا.</dd></div><div><dt>عزل صوت القناة</dt><dd>خلّه على «تلقائي». وضعا «كتم القناة» و«تايم شفت» مخصّصان لجهاز <bdi>Duo 4K SE</bdi>.</dd></div></dl></section><section class="step" id="help" aria-labelledby="title9">
+ <div class="step-head"><span>?</span><h2 id="title9">حلّ المشاكل</h2></div>
+ <div class="single"><div class="prose"></div></div><details><summary>ظهرت «لم يتطابق» بعد الانتظار<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>تأكد أن المحطة والقناة تنقلان الحدث نفسه وأن صوت الملعب مسموع فيهما. جرّب أثناء اللعب بعيدًا عن الإعلانات والاستراحة. إذا تجاوز الفرق ٦٠ ثانية، جرّب مصدرًا أقرب للبث. اضغط <kbd class="green">الأخضر</kbd> في الشريط لإعادة القياس أو <kbd class="blue">الأزرق</kbd> لاختيار محطة أخرى.</p></details><details><summary>الثقة ٩٨ من ٩٨ ثم رجع صوت القناة<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>ظهور «يعيد الاتصال» يعني أن المزامنة تحاول استعادة المحطة. افتح الشريط وتأكد أن المصدر «المحطة». استخدم <kbd class="yellow">الأصفر</kbd> لتبديله إن لزم. إذا توقف المصدر، جرّب الصوت من قائمة المحطات. تأكد من تشغيل «إعادة المزامنة تلقائيًا»، ثم أعد القياس بعد عودة الصوت. المحاولات محدودة ولا يمكن استمرار صوت المعلّق إذا انقطع مصدره.</p></details><details><summary>رابط المحطة ما يشتغل<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>من الجوال جرّب «خيارات» ثم «فحص الاتصال». إذا ظهر <bdi>401</bdi> أو <bdi>403</bdi> راجع صلاحية الرابط مع مزوّدك. عند ظهور <bdi>429</bdi> انتظر قبل إعادة المحاولة. لا ترسل الرابط أو بيانات اشتراكك في صورة الخطأ.</p></details><details><summary>ما ظهر رمز الجوال أو انتهت صلاحيته<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>تأكد أن الجوال والرسيفر على نفس الشبكة المنزلية، ثم اضغط <kbd class="green">الأخضر</kbd> داخل شاشة الربط لتوليد رمز جديد. إذا تعذّر الربط استخدم <a href="#source1">الاستيراد من وحدة التخزين</a>.</p></details><details><summary>القائمة ما ظهرت بعد الحفظ<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>بعد تأكيد الحفظ اضغط <kbd class="key">EXIT</kbd> في شاشة إدارة الصوتيات على التلفزيون لتحديث المحطات. تنقّل بين المجموعات بيمين ويسار. مع <bdi>USB</bdi> تأكد أن الملف في المجلد الرئيسي للقرص وبصيغة مدعومة.</p></details><details><summary>الرسيفر يعرض «التايم شفت نشط» أو ما يؤخّر الصورة<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>أوقف التايم شفت اليدوي أو الدائم وشغّل القناة مباشرة. إذا احتاج طويق لتأخير الصورة، تأكد أن مسار التايم شفت يقبل الكتابة وفيه أكثر من <bdi>1 GiB</bdi> متاح. اترك مساحة إضافية أثناء التشغيل.</p></details><details><summary>ضغطت OK وما اختفى الشريط<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p>افتح «مزامنة طويق» من شاشة البث مباشرة بعد إغلاق الإعدادات والقوائم الأخرى. جرّب إخفاء الشريط بعد بدء المزامنة.</p></details></section></div></div></div>
+ <dialog id="zoom" aria-label="عرض الصورة بالحجم الكبير"><div class="zoom-tools"><span></span><button id="scale" type="button" aria-label="تبديل حجم الصورة">٢×</button><button id="dismiss" type="button" aria-label="إغلاق الصورة"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div><div class="zoom-view" tabindex="0"><div class="zoom-body"></div></div></dialog></main>
+<footer class="shell"><a class="wordmark" href="../" aria-label="طويق">
+    <svg class="cliff" aria-hidden="true"><use href="#mount"/></svg>
+    <div><svg viewBox="5 -763 2230 1032" aria-hidden="true" focusable="false"><path fill="currentColor" d="M390 -25V-203C350 -227 290 -265 290 -276C290 -286 339 -287 354 -287C511 -287 603 -170 612 1C547 42 397 82 293 82C172 82 51 44 51 -87C51 -126 61 -181 78 -244H57C35 -182 8 -73 8 20C8 215 128 266 263 266C378 266 499 227 584 168C621 75 638 -6 638 -113C638 -379 534 -451 442 -451C318 -451 253 -322 253 -194C253 -123 273 -53 331 -25ZM599 -605C600 -606 600 -619 599 -620L515 -704L440 -629L365 -704L280 -619V-606L365 -521L440 -596L515 -521ZM331 -25C395 11 491 27 594 27C734 27 885 -2 979 -47C984 -49 998 -56 1002 -58L1049 -184C1064 -224 1071 -265 1070 -306L1093 -362L1005 -487H985L915 -321C957 -288 998 -251 1038 -205C912 -181 787 -157 658 -157C548 -157 445 -171 390 -203H331ZM1065 170C1066 169 1066 156 1065 155L981 71L906 146L831 71L746 156V169L831 254L906 179L981 254ZM1256 -287C1357 -287 1472 -249 1472 -123V13C1422 72 1261 111 1108 118V138L1324 247C1430 118 1506 31 1506 -156C1506 -362 1414 -460 1323 -460C1226 -460 1130 -362 1130 -177C1130 -104 1145 -51 1199 -25H1258V-203C1208 -233 1158 -262 1158 -272C1158 -282 1219 -287 1256 -287ZM1812 -403C1827 -439 1834 -477 1834 -516V-518L1870 -560L1816 -760H1796L1721 -654L1741 -242C1711 -206 1684 -171 1660 -143C1500 -140 1342 -154 1258 -203H1199V-25C1285 23 1420 42 1561 42C1770 42 1993 1 2094 -47C2108 -54 2126 -62 2146 -72L2210 -203C2272 -331 2197 -460 2060 -460C1944 -460 1846 -367 1767 -273L1760 -276ZM1987 -298C2089 -298 2130 -248 2171 -218C2031 -171 1856 -152 1709 -145C1767 -219 1859 -298 1987 -298Z"/></svg><span dir="ltr">TUWAIQ</span></div></a><a href="../sync/">دليل المزامنة</a><a href="https://github.com/ZEO9/tuwaiq#readme">المستندات <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><a class="totop" href="#top">للأعلى <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></footer>
+<p class="sr" id="status" role="status" aria-live="polite"></p>
+<script>'use strict';
+(() => {
+  const one = s => document.querySelector(s);
+  const advanced = one('#advanced');
+  if(advanced) document.querySelectorAll('a[href="#advanced"]').forEach(link=>link.addEventListener('click', () => {advanced.open=true}));
+  if (advanced && location.hash === '#advanced') advanced.open = true;
+
+  const themes = document.querySelectorAll('[data-theme]');
+  const choose = name => {
+    document.documentElement.classList.toggle('silver', name === 'silver');
+    themes.forEach(btn => btn.setAttribute('aria-pressed', String(name === btn.dataset.theme)));
+  };
+  try { if (localStorage.getItem('tuwaiq.page.color') === 'silver') choose('silver'); } catch {}
+  themes.forEach(btn => btn.addEventListener('click', () => {
+    choose(btn.dataset.theme);
+    try { localStorage.setItem('tuwaiq.page.color', btn.dataset.theme); } catch {}
+  }));
+  one('.themes').hidden = false;
+
+  if (!advanced) return;
+  const original = one('#cmd-custom').textContent;
+  const custom = () => {
+    const lite = one('#lite').checked ? ' --lite' : '';
+    const skin = one('#skin').checked ? ' --skin-only' : '';
+    one('#cmd-custom').textContent = original.slice(0,-1) + lite + skin + ')';
+  };
+  one('.modes').addEventListener('change',custom);
+  custom();
+  one('.extras').hidden = false;
+
+  const dialog = one('dialog');
+  const field = one('textarea');
+  one('.close').addEventListener('click', () => dialog.close());
+  const status = one('#status');
+  const timers = new WeakMap();
+  const mark = btn => {
+    clearTimeout(timers.get(btn));
+    btn.classList.add('done');
+    status.textContent = btn.getAttribute('aria-label').replace('نسخ ', 'تم نسخ ');
+    timers.set(btn, setTimeout(() => {
+      btn.classList.remove('done');
+      if (!one('.done')) status.textContent = '';
+    }, 2400));
+  };
+  const manual = (code,btn) => {
+    if (typeof dialog.showModal !== 'function') {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'الأمر محدد الآن. انسخه يدويًا.';
+      return;
+    }
+    field.value = code.textContent;
+    dialog.showModal();
+    field.focus();
+    field.select();
+    field.setSelectionRange(0,field.value.length);
+    try {
+      if (document.execCommand('copy')) { dialog.close(); mark(btn); }
+    } catch {}
+  };
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    const code = document.getElementById('cmd-' + btn.dataset.copy);
+    btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      const command = code.textContent;
+      try {
+        await navigator.clipboard.writeText(command);
+        mark(btn);
+      } catch { manual(code,btn); }
+    });
+  });
+})();
+(() => {
+ const key=document.getElementById('menu-key'),nav=document.getElementById('nav');
+ const narrow=matchMedia('(max-width:930px)');
+ const open=v=>{nav.classList.toggle('expanded',v);key.setAttribute('aria-expanded',String(v))};
+ function resize(){key.hidden=!narrow.matches;open(false)}
+ resize();document.documentElement.classList.add('js');
+ window.addEventListener('resize',()=>{if(narrow.matches===key.hidden)resize()});
+ key.addEventListener('click',()=>open(!nav.classList.contains('expanded')));
+ document.addEventListener('click',event=>{if (!key.contains(event.target))open(false)});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('expanded')){open(false);key.focus()}});
+ const reveal=()=>{if(!location.hash)return;const dest=document.getElementById(location.hash.slice(1));if(dest&&dest.tagName==='DETAILS')dest.open=true;};
+ window.addEventListener('hashchange',reveal);reveal()
+})();
+
+(() => {
+ const one = s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+ const jump=one('#jump'),toc=one('#toc'),steps=all('.step'),links=all('#toc a');
+ const expand=val=>{toc.classList.toggle('active',val);jump.setAttribute('aria-expanded',String(val))};
+ jump.hidden=false;
+ jump.addEventListener('click',()=>expand(!toc.classList.contains('active')));
+ document.addEventListener('click',e=>{if(!jump.contains(e.target))expand(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toc.classList.contains('active')){expand(false);jump.focus()}});
+ let previous=-1,queued=false;
+ function track(){
+   queued=false;
+   const threshold=Math.min(innerHeight*.3,205);
+   let i=0;
+   steps.forEach((step,j)=>{if(step.getBoundingClientRect().top<=threshold)i=j});
+   if(scrollY+innerHeight>=document.documentElement.scrollHeight-6)i=steps.length-1;
+   if(previous===i)return;
+   previous=i;links.forEach((link,j)=>{if(i===j)link.setAttribute('aria-current','step');else link.removeAttribute('aria-current')});
+   jump.querySelector('span').textContent=i!==8?'الخطوة '+links[i].firstChild.textContent+' من ٨  ·  '+links[i].lastChild.textContent:'حلّ المشاكل';
+ }
+ function queue(){if(!queued){queued=true;requestAnimationFrame(track)}}
+ window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue);track();
+ for(const box of all('.switch')){
+   const choose=box.querySelector('.selectors'),buttons=[...choose.children];
+   const show=k=>{for(const b of buttons){
+     document.getElementById(b.getAttribute('aria-controls')).hidden=b!==k;
+     b.setAttribute('aria-pressed',String(b===k))
+   }};
+   choose.hidden=false;
+   for(const b of buttons)b.addEventListener('click',()=>{show(b);queue()});
+   show(buttons[0])
+ }
+ const reveal=()=>{
+   const id=location.hash.slice(1),target=document.getElementById(id);
+   if(!target)return;
+   const pane=target.closest('.pane');
+   if(pane){
+     const control=all('[aria-controls]').find(b=>b.getAttribute('aria-controls')===pane.id);
+     if(control)control.click();
+   }
+   requestAnimationFrame(()=>{(pane?pane.closest('.step'):target).scrollIntoView({block:'start'});queue()});
+ };
+ window.addEventListener('hashchange',reveal);
+ for(const a of all('a[href^="#"]'))a.addEventListener('click',()=>{if(a.hash===location.hash)reveal()});
+ if(location.hash)reveal();
+ const zoom=one('#zoom'),body=one('.zoom-body'),view=one('.zoom-view'),scale=one('#scale');
+ function scaleTo(v) {
+   zoom.classList.toggle('bigger',v);
+   scale.textContent=v?'١×':'٢×';
+   scale.setAttribute('aria-pressed',String(v));
+   scale.setAttribute('aria-label',v?'عرض الصورة كاملة':'مضاعفة حجم الصورة');
+   view.scrollTop=0;view.scrollLeft=0;
+ }
+ scale.addEventListener('click',()=>scaleTo(!zoom.classList.contains('bigger')));
+ if(typeof zoom.showModal==='function')for(const b of all('.enlarge')){
+   b.hidden=false;
+   b.addEventListener('click',()=>{
+     const fig=b.closest('figure');
+     body.replaceChildren(fig.querySelector('.canvas').firstElementChild.cloneNode(true));
+     one('.zoom-tools span').textContent=fig.querySelector('figcaption span').textContent;
+     zoom.showModal();
+     scaleTo(innerWidth<610&&!body.querySelector('.phone'))
+   })
+ }
+ one('#dismiss').addEventListener('click',()=>zoom.close());
+ zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close()});
+ zoom.addEventListener('close',()=>body.replaceChildren());
+ const sim=one('#sim'),out=one('#result'),fmt=new Intl.NumberFormat('ar-SA-u-nu-arab',{maximumFractionDigits:1});
+ let half=1;
+ function move(delta){
+   half=delta===0?0:Math.min(120,Math.max(-120,half+delta));
+   const val=Math.abs(half)/2,txt=half>0?'تأخير الصورة':half<0?'تأخير الصوت':'التأخير';
+   one('#sim .dir').textContent=txt;
+   one('#sim .lag').textContent=val.toFixed(3)+' ث';
+   out.textContent=half===0?'التوقيت متساوٍ':txt+' بمقدار '+fmt.format(val)+' ثانية';
+   one('#less').disabled=half===-120;one('#more').disabled=half===120
+ }
+ one('#less').addEventListener('click',()=>move(-1));
+ one('#more').addEventListener('click',()=>move(1));
+ one('#zero').addEventListener('click',()=>move(0));
+ sim.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}});
+ one('#print-key').hidden=false;
+ let collapsed=[];
+ window.addEventListener('beforeprint',()=>{collapsed=all('details:not([open])');collapsed.forEach(d=>d.open=true)});
+ window.addEventListener('afterprint',()=>{collapsed.forEach(d=>d.open=false)});
+ one('#print-key').addEventListener('click',async()=>{
+   await Promise.all(all('main img').map(img=>{img.loading='eager';return img.decode().catch(()=>{})}));
+   window.print()
+ });
+ const share=one('#share-key'),label=share.lastChild,link=one('link[rel=canonical]').href;
+ let pending;
+ share.hidden=false;
+ share.addEventListener('click',async()=>{
+   try {
+     await navigator.clipboard.writeText(link);
+     clearTimeout(pending);
+     label.textContent='تم النسخ';one('#status').textContent='تم نسخ رابط الدليل';
+     pending=setTimeout(()=>{label.textContent='نسخ رابط الدليل';one('#status').textContent=''},2300)
+   }catch{window.prompt('انسخ رابط الدليل',link)}
+ });
+})();
+</script>
+</body>
+</html>

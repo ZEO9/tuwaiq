@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-m5LYpKDvQ1zmcA5itzP/RoCqbOY2sBtnftaQEC9r1Ks='; style-src 'sha256-dJyI0R7DAWWy4O92y5h7MyFbU0oBGwPv1L+DXNSQiWg='; img-src 'self'; font-src 'self'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-cX7YatbvpQuYT82ZM6KzBfvrCNKJgeOrRT3cd7rY2to='; style-src 'sha256-1shT1KkwhqLwacXFovMzD34pb757wwvlZ9nkmtA4gkU='; img-src 'self'; font-src 'self'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>تثبيت طويق | Tuwaiq لأجهزة Enigma2</title>
-<meta name="description" content="انسخ أوامر تثبيت سكن طويق ومزامنة الصوت على أجهزة Enigma2، وتحديث طويق وفحص ملفاته وإزالته.">
+<title>طويق | تثبيت السكن ودليل أوتو تايم شفت</title>
+<meta name="description" content="تثبيت وتحديث سكن طويق لأجهزة Enigma2، وشرح أوتو تايم شفت بالصور لمزامنة صوت المعلّق مع البث المباشر.">
 <link rel="canonical" href="https://zeo9.github.io/tuwaiq/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
-<meta property="og:title" content="طـويـق | Tuwaiq">
-<meta property="og:description" content="سكن ومزامنة صوت لأجهزة Enigma2. انسخ أمر التثبيت أو التحديث أو الفحص أو الإزالة.">
+<meta property="og:title" content="طويق | تثبيت السكن ودليل أوتو تايم شفت">
+<meta property="og:description" content="تثبيت وتحديث سكن طويق لأجهزة Enigma2، وشرح أوتو تايم شفت بالصور لمزامنة صوت المعلّق مع البث المباشر.">
 <meta property="og:image" content="https://zeo9.github.io/tuwaiq/ridge.webp">
 <meta property="og:url" content="https://zeo9.github.io/tuwaiq/">
 <meta name="theme-color" content="#0c0d0e">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="preload" href="medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="ridge.webp" as="image">
-<style>@font-face{font-family:Najd;src:url(medium.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Najd;src:url(bold.woff2) format("woff2");font-weight:700;font-display:swap}
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="preload" href="./medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Najd;src:url(./medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Najd;src:url(./bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:dark;--base:#0c0d0e;--key:#f2dfa6;--deep:#c9a24b;--rgb:228,193,120;--tint:#d9b974;--text:#f7f5ef;--sub:#c1c1c2;--hint:#acafb2;--hair:#ffffff1c;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
 :root.silver{--key:#f2f3f4;--deep:#afb8c6;--rgb:191,207,225;--tint:#bdcadc;--text:#f8fafc}
 *{box-sizing:border-box}
@@ -139,22 +139,119 @@ dialog{background:#1a1b1e;border:1px solid var(--tint);width:min(94vw,560px);pad
 dialog::backdrop{background:#000a}
 dialog textarea{display:block;resize:vertical;width:100%;padding:13px;margin:20px 0;background:var(--base);border:0;border-radius:8px;overflow-wrap:anywhere;font:500 16px/1.5 var(--mono)}
 .close{min-height:44px;font-size:16px}
-@media(min-width:1650px){.panorama img{object-position:50% 40%;max-width:1550px}.panorama{max-width:2000px;left:50%;transform:translateX(-50%);width:100%;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent)}}
-@media(max-width:1120px){.shell{width:91%}.trio{gap:13px}article{padding:18px}.bar{padding-left:9px;gap:6px}.bar code{font-size:14px}.bar .copy{padding-inline:8px}.lead p{font-size:15px}.panorama img{width:82%}}
-@media(max-width:900px){.hero{padding:46px 0}.feature{padding:24px 22px 12px}.lead .copy{padding-inline:19px;font-size:16px;min-height:52px}.console{padding:13px 14px}.trio{grid-template-columns:1fr}article{display:grid;grid-template-columns:1fr 270px;column-gap:20px;padding:20px}.bar{grid-column:2;grid-row:1/3;margin:auto 0}article p{margin-bottom:0}.panorama img{width:86%;object-position:44% 37%}.panorama div{background:linear-gradient(180deg,#09090ae6,transparent 35%,var(--base) 85%),linear-gradient(90deg,transparent 25%,#0c0d0e85 55%,var(--base) 92%)}}
-@media(max-width:660px){
- .shell{width:calc(100% - 36px)}header{height:74px}.cliff{width:47px;height:29px}.wordmark{gap:8px}.wordmark div{width:47px}.wordmark span{font-size:7px;letter-spacing:2.35px;margin-top:4px}nav{gap:11px}.repo{width:33px}.repo:after,.repo span{display:none}.themes button{padding:0 10px;font-size:13px;gap:5px}.themes i{width:10px;height:10px}
- .panorama{height:430px}.panorama img{width:100%;object-position:66% 46%;mask-image:none}.panorama div{background:linear-gradient(180deg,#0b0c0ef2,#0b0c0e99 17%,#0b0c0e0a 40%,#0c0d0e8c 66%,var(--base) 94%),linear-gradient(90deg,transparent 10%,#0c0d0e91 43%,#0c0d0ec9 68%,#0c0d0ee6)}
- .hero{padding:43px 0 40px;text-shadow:0 1px 7px #0009}.hero p{font-size:clamp(15px,4.2vw,18px)}.release{font-size:13px;gap:6px}.release bdi{font-size:12px}.release .icon{width:15px}
- h1{width:min(62vw,302px);margin:16px 0 12px;filter:drop-shadow(0 1px 9px rgba(0,0,0,.45))}
- h2{font-size:22px}.feature{padding:20px 18px 9px}.lead{align-items:stretch;flex-direction:column;gap:15px}.lead p{font-size:14px;margin-top:6px}.lead .copy{min-height:49px}.console{padding:12px;gap:7px;margin-top:14px}.console:before{display:none}code{font-size:12px;line-height:1.62}.info{align-items:flex-start;flex-direction:column;gap:0;margin-top:13px}.info p{align-items:flex-start;font-size:13px;line-height:1.6}.info p .icon{margin-top:2px}.info a{font-size:14px;margin-right:26px;min-height:42px}
- .section-title{margin:26px 0 14px;font-size:19px;gap:11px}article{display:flex;padding:17px 18px}.bar{padding-inline:13px 4px}.bar code{font-size:14px}article p{font-size:14px;margin:6px 0 14px}h3{font-size:20px}h3 .icon{width:22px;height:22px}.guide{margin:32px 0}summary,details p{font-size:15px}.modes{gap:0 12px}.modes label{font-size:14px}footer{padding-bottom:20px}
+@media(min-width:1650px){.panorama img{object-position:50% 40%;max-width:1550px}.panorama{max-width:2000px;left:50%;right:auto;transform:translateX(-50%);width:100%;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent)}}
+
+/* Navigation and landing page */
+.shell{max-width:1170px}
+.skip{position:absolute;z-index:9;top:-100px;right:15px;background:var(--base);padding:10px 20px}
+.skip:focus{top:4px}
+header{display:block;position:relative;height:auto;z-index:5;border:0}
+.top,.tools,.view,.actions,.start,.eyebrow,.gold,.ghost,#menu-key{display:flex;align-items:center}
+.top{min-height:86px;border-bottom:1px solid #ffffff20;justify-content:space-between;gap:28px}
+.top nav{gap:clamp(19px,2.5vw,44px);align-self:stretch;margin-inline-start:2%}
+.top nav a{display:grid;align-items:center;position:relative;white-space:nowrap;font-size:16px;color:#dedcda}
+.top nav a:hover,.top nav [aria-current]{color:var(--key)}
+.top nav [aria-current]:after{content:"";position:absolute;height:2px;width:100%;bottom:-1px;background:var(--key)}
+.tools{gap:22px}
+.repo span{display:none}
+.repo:after{margin-left:9px}
+#menu-key{width:38px;height:40px;justify-content:center;color:var(--key)}
+#menu-key[aria-expanded=false] svg+svg,#menu-key[aria-expanded=true] svg:first-child{display:none}
+.panorama{height:715px;z-index:0}
+.panorama img{width:80%;object-position:50% 45%;mask-image:linear-gradient(90deg,#000 29%,#000e 62%,transparent);filter:saturate(.82)}
+.panorama div{background:linear-gradient(180deg,#08090aa6,transparent 40%,transparent 48%,#0c0d0e 98%),linear-gradient(90deg,transparent 35%,#0c0d0e12 45%,#0c0d0ecf 67%,#0c0d0ef3 84%)}
+.hero{padding:66px 0 61px}
+.hero h1{width:clamp(350px,32vw,470px);margin:22px 0 17px}
+.hero p{font-size:clamp(20px,1.75vw,25px);color:#dedbd4}
+.hero .release{font-size:15px}
+.actions{gap:12px;margin-top:29px}
+.actions button,.start{min-height:53px;border-radius:10px;padding:0 24px;font-size:17px;font-weight:700}
+.gold,.start{background:linear-gradient(112deg,var(--key) 10%,var(--tint));color:#19160e;box-shadow:inset 0 1px #fff4}
+.gold:hover,.start:hover{filter:brightness(1.09);color:#0c0d0e}
+.gold.done{color:#122619;background:#cde5cb}
+.ghost{border:1px solid #ffffff3b;background:#141517a6}
+.ghost:hover{border-color:var(--key);color:var(--key)}
+.view{gap:10px;margin-top:12px;min-height:38px;font-size:15px;color:#c2bfb8}
+.view svg:last-child{width:14px}
+.promo{position:relative;isolation:isolate;display:grid;grid-template-columns:43% 57%;align-items:center;border-radius:22px;overflow:hidden;background:linear-gradient(116deg,rgba(var(--rgb),.45),rgba(var(--rgb),.12),rgba(var(--rgb),.38));padding:1px}
+.promo:before{content:"";position:absolute;inset:1px;border-radius:21px;z-index:-1;background:radial-gradient(ellipse at 28% 52%,rgba(var(--rgb),.09),transparent 49%),linear-gradient(110deg,#151515,#101114 48%,#1b1b1a)}
+.pitch{padding:40px 44px 40px 0;position:relative;z-index:1}
+.eyebrow{color:var(--key);font-size:16px;gap:10px}
+.eyebrow i{height:4px;width:4px;background:var(--tint);border-radius:50%}
+.pitch h2{font-size:clamp(33px,3.3vw,48px);margin:8px 0 7px}
+.pitch p{font-size:18px;line-height:1.8;max-width:405px;color:#d0d0d2;text-wrap:pretty}
+.start{display:inline-flex;min-height:46px;gap:20px;margin-top:23px;font-size:16px}
+.start .icon{transition:transform .18s}
+.start:hover .icon{transform:translateX(-4px)}
+.art{direction:ltr;position:relative;align-self:stretch;overflow:hidden;isolation:isolate}
+.art img{display:block}
+.art .wave{position:absolute;width:112%;left:-6%;top:4%;height:98%;object-fit:cover;opacity:.94}
+.art .remote{position:absolute;height:126%;top:11%;left:9%;transform:rotate(17deg);filter:drop-shadow(-15px 20px 16px #000a)}
+.art .sample{position:absolute;top:45%;right:7%;width:64%;filter:drop-shadow(0 16px 25px #000b)}
+.silver .art{filter:grayscale(1)}
+.panel{container-type:inline-size;position:relative;aspect-ratio:780/216;direction:rtl;color:#fafafa;line-height:1.3}
+.panel img{width:100%;height:auto;display:block}
+.panel b,.panel span,.panel i{display:flex;align-items:center;position:absolute;font-size:3.1cqw;height:20%;top:28%;white-space:nowrap}
+.panel .station,.panel .state{top:3%;height:26%;font-size:4.1cqw;right:11.55%}
+.panel .state{right:auto;left:4.2%;font-size:3.5cqw;color:#f2dfa6}
+.panel .source{right:4.3%}
+.panel .dir{right:22%;font-size:2.85cqw;color:#c2c5c9}
+.panel .lag{right:44%;color:#f2dfa6}
+.panel .score{left:4.2%}
+.panel .caption{font-size:2.86cqw;right:4%;top:51%;color:#d0d4d9}
+.panel .meter{height:1.5%;top:48.6%;left:4%;right:4%;background:#3d4044}
+.panel .meter.full{background:#f1d384}
+#install,.guide{margin-top:62px}
+.section-title{font-size:29px;margin-bottom:22px}
+.trio{margin-top:18px}
+footer{border-top:1px solid var(--hair);gap:26px;padding:24px 0 42px}
+footer .totop{margin-inline-start:auto}
+footer .wordmark{margin-inline-end:12px;opacity:.95;color:#f3f0e9}
+footer .cliff{width:45px}
+footer .wordmark div{width:48px}
+footer .wordmark span{font-size:7px;letter-spacing:2.2px}
+footer a{line-height:1.65}
+@media(min-width:1600px){.hero{padding:80px 0}.panorama{height:800px}}
+@media(max-width:1140px){
+ .shell{width:91%}.top{gap:17px}.top nav{margin:0;gap:20px}.top nav a{font-size:15px}.themes button{padding:0 11px}.wordmark{gap:9px}.cliff{width:54px}.wordmark div{width:57px}.wordmark span{letter-spacing:2.6px}
+ .pitch{padding:32px 32px 32px 0}.pitch p{font-size:17px}.trio{gap:12px}article{padding:18px}.bar{padding-left:9px;gap:6px}.bar code{font-size:14px}.art .remote{height:116%}
 }
-@media(max-width:370px){.shell{width:calc(100% - 26px)}.hero p{font-size:15px}.themes button{padding-inline:8px}.feature,article{padding-inline:14px}.console code{font-size:11.5px}.bar{padding-left:8px}.bar code{font-size:13px}.bar .copy{font-size:13px}.bar .copy>span{gap:5px}.wordmark .cliff{width:41px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:930px){
+ .top{min-height:75px;flex-wrap:wrap;gap:0}.tools{gap:14px}.top nav{order:5;width:100%;justify-content:space-between}.top nav a{min-height:48px}
+ .js .top nav{display:none}.js .top nav.expanded{display:grid;gap:0;background:#131416;position:absolute;top:100%;padding:10px 20px;border:1px solid var(--hair);border-radius:14px;justify-content:stretch;box-shadow:0 12px 24px #0008}
+ .top nav [aria-current]:after{display:none}.tools .repo:after{display:none}
+ .panorama img{width:88%;object-position:37% 40%}.panorama div{background:linear-gradient(0deg,#0c0d0e 3%,transparent 50%,#0c0d0e88 100%),linear-gradient(90deg,transparent 25%,#0c0d0ed9 61%,#0c0d0ee6)}
+ .hero{padding:50px 0 42px}.hero h1{width:336px}.hero p{font-size:19px}.actions button{font-size:16px;padding:0 17px}
+ .pitch{padding-right:23px}.pitch h2{font-size:31px}.pitch p{font-size:16px}.art .remote{height:auto;width:30%;top:24%}.art .sample{width:74%;right:4%}.start{margin-top:17px}
+ .feature{padding:24px 22px 12px}.lead .copy{padding:0 20px}.trio{grid-template-columns:1fr}
+ article{display:grid;grid-template-columns:1fr 260px;column-gap:20px}article p{margin-bottom:0}.bar{grid-column:2;grid-row:1/3;align-self:center;margin:0}
+}
+@media(max-width:690px){
+ .shell{width:90%}.top{min-height:68px}.wordmark div{width:48px}.wordmark .cliff{width:46px;height:31px}.wordmark span{letter-spacing:2px;font-size:7px}.themes button{height:30px;font-size:12px;gap:6px;padding:0 9px}.themes i{width:10px;height:10px}.tools{gap:10px}.tools .repo{display:none}
+ .panorama{height:575px}.panorama img{width:100%;height:100%;object-position:45% 47%;mask-image:none;filter:saturate(.82)}.panorama div{background:linear-gradient(180deg,#0c0d0ed4,rgba(12,13,14,.16) 31%,rgba(12,13,14,.23) 36%,#0c0d0edb 56%,#0c0d0e 92%)}
+ .hero{justify-items:center;text-align:center;padding:154px 0 26px}.hero .release{font-size:13px;gap:6px}.hero .release bdi{font-size:12px}.hero h1{margin:14px 0 12px;width:min(74vw,337px)}
+ .hero p{font-size:clamp(16px,4.5vw,19px)}.actions{gap:8px;margin-top:19px;justify-content:center;width:100%}.actions button{font-size:clamp(13px,3.85vw,16px);min-height:48px;flex:1;max-width:200px;padding:0 6px}.actions .copy>span{gap:6px}.view{font-size:14px;margin-top:9px}
+ .promo{grid-template-columns:1fr;grid-template-rows:auto clamp(158px,48vw,246px);text-align:center;border-radius:18px}.promo:before{border-radius:17px}.eyebrow,.pitch h2{justify-content:center}.eyebrow{font-size:14px}.pitch{padding:25px 17px 0}.pitch h2{margin:6px 0;font-size:31px}.pitch p{margin:auto;font-size:15px}.art .remote{top:9%;width:26%;left:10%}.art .sample{top:41%;right:8%;width:66%}
+ #install,.guide{margin-top:39px}.section-title{font-size:23px;margin-bottom:16px}h3{font-size:20px}.feature{padding:22px 17px 12px}.lead,.info{display:block}.lead .copy{width:100%;margin-top:15px;font-size:16px;min-height:45px}.info p,.info a{font-size:14px}.info p{margin-top:15px}
+ .console{padding:13px 12px;gap:8px;margin-top:16px}.console code{font-size:13px}.trio{margin-top:13px}article{display:block;padding:18px}.bar{margin-top:14px}.bar code{font-size:15px}.modes{gap:6px 16px}summary{font-size:16px}details p,.lead p{font-size:15px}.guide{margin-bottom:30px}
+ footer{gap:6px 16px;flex-wrap:wrap;justify-content:start;padding:18px 0 28px}footer a{font-size:14px}footer .wordmark{width:100%}
+}
+@media(max-width:370px){.actions .icon{display:none}.themes button{padding:0 6px}.top .tools{gap:4px}.actions button{font-size:13px}.pitch h2{font-size:27px}.bar code{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+
+.promo .pitch{position:static}
+.promo .start:after{position:absolute;content:"";inset:0;z-index:4}
+.promo:has(.start:hover){background:linear-gradient(100deg,var(--deep),#ffffff20,var(--key))}
+.promo .start:hover{filter:none}
+@media(max-height:800px) and (min-width:931px){
+ .top{min-height:76px}.hero{padding:42px 0 34px}.hero h1{width:min(31vw,415px);margin:16px 0 10px}.actions{margin-top:22px}.pitch{padding-block:30px}.pitch h2{font-size:38px;margin:4px 0}.pitch p{font-size:17px}.start{margin-top:18px}.panorama{height:620px}
+}
+@media(max-width:690px){.pitch p{max-width:345px}.pitch{padding-top:22px}.actions .copy{font-size:clamp(13px,4.08vw,16px)}}
+
 </style>
 </head>
-<body>
+<body class="homepage" id="top">
 <svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol id="mount" viewBox="0 0 122 66"><path fill="var(--key)" d="M78 2H97L98 11H65ZM46 24H99L106 28V31H34ZM14 44H108L115 48L116 51H2Z"/><path fill="var(--deep)" d="M61 14H98L99 21H50ZM30 34H107L108 41H18ZM1 54H117L120 63H1Z"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12.5" height="13" rx="2.5"/><path d="M5 16H4.5A2.5 2.5 0 0 1 2 13.5v-9A2.5 2.5 0 0 1 4.5 2h9A2.5 2.5 0 0 1 16 4.5V5"/></symbol>
@@ -166,50 +263,63 @@ dialog textarea{display:block;resize:vertical;width:100%;padding:13px;margin:20p
 <symbol id="arrows" viewBox="0 0 24 24"><path d="M21 4v6h-6M3 20v-6h6M3.4 9A9 9 0 0 1 20.7 9.4M20.6 15A9 9 0 0 1 3.3 14.6"/></symbol>
 <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M5 6l1 14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-14m-9 4v7m4-7v7"/></symbol>
 <symbol id="tag" viewBox="0 0 24 24"><path d="M2 12 12 2h9v9L11 21a2 2 0 0 1-3 0l-6-6q-1.5-1.5 0-3Z"/><circle cx="16" cy="7" r="1.2"/></symbol>
+
+<symbol id="waves" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-12v14m4-9v4"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h12"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="large" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M3 4q4-1 9 2 5-3 9-2v15q-4-1-9 2-5-3-9-2ZM12 6v15"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="adjust" viewBox="0 0 24 24"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM18 11h1"/></symbol>
 </svg>
-<div class="panorama" aria-hidden="true"><img src="ridge.webp" alt="" fetchpriority="high"><div></div></div>
-<header class="shell">
-  <div class="wordmark" role="img" aria-label="طويق">
+<a class="skip" href="#main">انتقل للمحتوى</a>
+<header><div class="shell top"><a class="wordmark" href="./" aria-label="طويق، الرئيسية">
     <svg class="cliff" aria-hidden="true"><use href="#mount"/></svg>
-    <div><svg viewBox="5 -763 2230 1032" aria-hidden="true" focusable="false"><path fill="currentColor" d="M390 -25V-203C350 -227 290 -265 290 -276C290 -286 339 -287 354 -287C511 -287 603 -170 612 1C547 42 397 82 293 82C172 82 51 44 51 -87C51 -126 61 -181 78 -244H57C35 -182 8 -73 8 20C8 215 128 266 263 266C378 266 499 227 584 168C621 75 638 -6 638 -113C638 -379 534 -451 442 -451C318 -451 253 -322 253 -194C253 -123 273 -53 331 -25ZM599 -605C600 -606 600 -619 599 -620L515 -704L440 -629L365 -704L280 -619V-606L365 -521L440 -596L515 -521ZM331 -25C395 11 491 27 594 27C734 27 885 -2 979 -47C984 -49 998 -56 1002 -58L1049 -184C1064 -224 1071 -265 1070 -306L1093 -362L1005 -487H985L915 -321C957 -288 998 -251 1038 -205C912 -181 787 -157 658 -157C548 -157 445 -171 390 -203H331ZM1065 170C1066 169 1066 156 1065 155L981 71L906 146L831 71L746 156V169L831 254L906 179L981 254ZM1256 -287C1357 -287 1472 -249 1472 -123V13C1422 72 1261 111 1108 118V138L1324 247C1430 118 1506 31 1506 -156C1506 -362 1414 -460 1323 -460C1226 -460 1130 -362 1130 -177C1130 -104 1145 -51 1199 -25H1258V-203C1208 -233 1158 -262 1158 -272C1158 -282 1219 -287 1256 -287ZM1812 -403C1827 -439 1834 -477 1834 -516V-518L1870 -560L1816 -760H1796L1721 -654L1741 -242C1711 -206 1684 -171 1660 -143C1500 -140 1342 -154 1258 -203H1199V-25C1285 23 1420 42 1561 42C1770 42 1993 1 2094 -47C2108 -54 2126 -62 2146 -72L2210 -203C2272 -331 2197 -460 2060 -460C1944 -460 1846 -367 1767 -273L1760 -276ZM1987 -298C2089 -298 2130 -248 2171 -218C2031 -171 1856 -152 1709 -145C1767 -219 1859 -298 1987 -298Z"/></svg><span dir="ltr">TUWAIQ</span></div>
-  </div>
-  <nav aria-label="الصفحة والمستودع">
-    <div class="themes" role="group" aria-label="لون الصفحة" hidden>
+    <div><svg viewBox="5 -763 2230 1032" aria-hidden="true" focusable="false"><path fill="currentColor" d="M390 -25V-203C350 -227 290 -265 290 -276C290 -286 339 -287 354 -287C511 -287 603 -170 612 1C547 42 397 82 293 82C172 82 51 44 51 -87C51 -126 61 -181 78 -244H57C35 -182 8 -73 8 20C8 215 128 266 263 266C378 266 499 227 584 168C621 75 638 -6 638 -113C638 -379 534 -451 442 -451C318 -451 253 -322 253 -194C253 -123 273 -53 331 -25ZM599 -605C600 -606 600 -619 599 -620L515 -704L440 -629L365 -704L280 -619V-606L365 -521L440 -596L515 -521ZM331 -25C395 11 491 27 594 27C734 27 885 -2 979 -47C984 -49 998 -56 1002 -58L1049 -184C1064 -224 1071 -265 1070 -306L1093 -362L1005 -487H985L915 -321C957 -288 998 -251 1038 -205C912 -181 787 -157 658 -157C548 -157 445 -171 390 -203H331ZM1065 170C1066 169 1066 156 1065 155L981 71L906 146L831 71L746 156V169L831 254L906 179L981 254ZM1256 -287C1357 -287 1472 -249 1472 -123V13C1422 72 1261 111 1108 118V138L1324 247C1430 118 1506 31 1506 -156C1506 -362 1414 -460 1323 -460C1226 -460 1130 -362 1130 -177C1130 -104 1145 -51 1199 -25H1258V-203C1208 -233 1158 -262 1158 -272C1158 -282 1219 -287 1256 -287ZM1812 -403C1827 -439 1834 -477 1834 -516V-518L1870 -560L1816 -760H1796L1721 -654L1741 -242C1711 -206 1684 -171 1660 -143C1500 -140 1342 -154 1258 -203H1199V-25C1285 23 1420 42 1561 42C1770 42 1993 1 2094 -47C2108 -54 2126 -62 2146 -72L2210 -203C2272 -331 2197 -460 2060 -460C1944 -460 1846 -367 1767 -273L1760 -276ZM1987 -298C2089 -298 2130 -248 2171 -218C2031 -171 1856 -152 1709 -145C1767 -219 1859 -298 1987 -298Z"/></svg><span dir="ltr">TUWAIQ</span></div></a>
+<nav id="nav" aria-label="القائمة الرئيسية"><a href="./" aria-current="page">الرئيسية</a><a href="./#install">التثبيت والتحديث</a><a href="./sync/">أوتو تايم شفت</a><a href="./#help">الأسئلة الشائعة</a></nav>
+<div class="tools"><div class="themes" role="group" aria-label="لون الصفحة" hidden>
       <button data-theme="gold" aria-pressed="true"><i></i>ذهبي</button>
       <button data-theme="silver" aria-pressed="false"><i></i>فضي</button>
     </div>
     <a dir="ltr" class="repo" href="https://github.com/ZEO9/tuwaiq" aria-label="مستودع طويق على GitHub">
       <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.33 23.3c.6.12.8-.25.8-.56v-2.25c-3.31.73-4.01-1.41-4.01-1.41-.54-1.36-1.32-1.72-1.32-1.72-1.08-.74.08-.72.08-.72 1.19.08 1.82 1.23 1.82 1.23 1.07 1.82 2.8 1.29 3.49.98.11-.77.42-1.3.76-1.59-2.64-.3-5.41-1.32-5.41-5.88 0-1.29.46-2.36 1.22-3.19-.12-.31-.53-1.52.11-3.16 0 0 1-.32 3.27 1.22a11.2 11.2 0 0 1 5.95 0c2.28-1.54 3.27-1.22 3.27-1.22.65 1.64.24 2.85.12 3.16.76.83 1.22 1.9 1.22 3.19 0 4.57-2.78 5.57-5.42 5.87.43.37.81 1.11.81 2.25v3.24c0 .31.21.69.81.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span>
     </a>
-  </nav>
-</header>
-<main class="shell">
-  <section class="hero" aria-labelledby="heading">
-    <a class="release" href="https://github.com/ZEO9/tuwaiq/releases/tag/v1.20261221.68"><svg class="icon" aria-hidden="true"><use href="#tag"/></svg> الإصدار <bdi dir="ltr">1.20261221.68</bdi></a>
-    <h1 id="heading"><span class="sr">تثبيت طويق</span><svg viewBox="5 -782 4972 1067" aria-hidden="true" focusable="false"><path fill="var(--key)" d="M390 -25V-203C350 -227 290 -265 290 -276C290 -286 339 -287 354 -287C511 -287 603 -170 612 1C547 42 397 82 293 82C172 82 51 44 51 -87C51 -126 61 -181 78 -244H57C35 -182 8 -73 8 20C8 215 128 266 263 266C378 266 499 227 584 168C621 75 638 -6 638 -113C638 -379 534 -451 442 -451C318 -451 253 -322 253 -194C253 -123 273 -53 331 -25ZM599 -605C600 -606 600 -619 599 -620L515 -704L440 -629L365 -704L280 -619V-606L365 -521L440 -596L515 -521ZM331 -25C395 11 491 27 594 27C734 27 885 -2 979 -47C984 -49 998 -56 1002 -58L1049 -184C1064 -224 1071 -265 1070 -306L1093 -362L1005 -487H985L915 -321C957 -288 998 -251 1038 -205C912 -181 787 -157 658 -157C548 -157 445 -171 390 -203H331ZM1065 170C1066 169 1066 156 1065 155L981 71L906 146L831 71L746 156V169L831 254L906 179L981 254ZM1256 -287C1357 -287 1472 -249 1472 -123V13C1422 72 1261 111 1108 118V138L1324 247C1430 118 1506 31 1506 -156C1506 -362 1414 -460 1323 -460C1226 -460 1130 -362 1130 -177C1130 -104 1145 -51 1199 -25H1258V-203C1208 -233 1158 -262 1158 -272C1158 -282 1219 -287 1256 -287ZM1812 -403C1827 -439 1834 -477 1834 -516V-518L1870 -560L1816 -760H1796L1721 -654L1741 -242C1711 -206 1684 -171 1660 -143C1500 -140 1342 -154 1258 -203H1199V-25C1285 23 1420 42 1561 42C1770 42 1993 1 2094 -47C2108 -54 2126 -62 2146 -72L2210 -203C2272 -331 2197 -460 2060 -460C1944 -460 1846 -367 1767 -273L1760 -276ZM1987 -298C2089 -298 2130 -248 2171 -218C2031 -171 1856 -152 1709 -145C1767 -219 1859 -298 1987 -298Z"/><path fill="currentColor" d="M3248 -354H3228L3197 -220C3196 -216 3195 -211 3194 -207C3110 -195 2915 -170 2788 -170C2638 -170 2549 -205 2549 -341C2549 -364 2552 -394 2555 -422H2535C2514 -346 2502 -283 2502 -220C2502 -35 2602 19 2750 19C2877 19 3056 -21 3146 -42L3189 -165C3186 -87 3225 -48 3266 -25H3325V-203C3292 -222 3256 -244 3252 -296ZM3004 -448C3005 -449 3005 -462 3004 -463L2920 -547L2845 -472L2770 -547L2685 -462V-449L2770 -364L2845 -439L2920 -364ZM3266 -25C3318 5 3395 19 3478 19C3583 19 3699 -4 3788 -47C3839 -72 3850 -116 3865 -156C3909 -63 3960 0 4035 0C4067 0 4084 -17 4084 -49V-189C4009 -189 3961 -224 3930 -290H3914L3874 -235C3831 -195 3777 -192 3690 -176C3640 -167 3589 -163 3541 -163C3448 -163 3367 -178 3325 -203H3266ZM4000 170C4001 169 4001 156 4000 155L3916 71L3841 146L3766 71L3681 156V169L3766 254L3841 179L3916 254ZM4085 -189C4053 -189 4036 -172 4036 -140V0C4069 0 4120 -14 4136 -30L4182 -161C4199 -44 4249 0 4325 0C4358 0 4374 -16 4374 -49V-189C4298 -189 4275 -201 4275 -239V-428H4255L4169 -322L4176 -214C4176 -207 4177 -199 4178 -193C4146 -190 4113 -189 4085 -189ZM4277 185C4278 184 4278 169 4277 168L4180 71L4082 169V184L4180 282ZM4374 -189C4342 -189 4326 -173 4326 -141V0C4365 0 4427 -11 4460 -36L4495 -171C4488 -37 4561 0 4643 0C4675 0 4692 -17 4692 -49V-189C4613 -189 4561 -217 4556 -291L4552 -354H4532L4511 -269C4504 -242 4500 -218 4497 -196C4472 -194 4419 -189 4374 -189ZM4675 -518C4676 -519 4676 -532 4675 -533L4591 -617L4516 -542L4441 -617L4356 -532V-519L4441 -434L4516 -509L4591 -434ZM4596 -682C4597 -683 4597 -696 4596 -697L4514 -779L4430 -696V-684L4514 -600ZM4644 0C4715 0 4813 -17 4870 -50L4920 -184C4936 -226 4944 -267 4943 -308L4966 -362L4878 -487H4858L4788 -322C4834 -281 4880 -242 4911 -205C4854 -195 4767 -189 4693 -189C4661 -189 4644 -172 4644 -140ZM4973 -628C4974 -629 4974 -642 4973 -643L4889 -727L4814 -652L4739 -727L4654 -642V-629L4739 -544L4814 -619L4889 -544Z"/></svg></h1>
-    <p>سكن ومزامنة صوت لأجهزة <bdi>Enigma2</bdi></p>
-  </section>
-  <section class="feature" aria-labelledby="install-head">
-   <div class="lead">
-     <div>
-       <h2 id="install-head"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg> أمر التثبيـت</h2>
-       <p>انسخ الأمر والصقه في طرفية الرسيفر بحساب <bdi>root</bdi> عبر <bdi>SSH</bdi> أو <bdi>Telnet</bdi> على شبكة موثوقة. تأكد من ضبط تاريخ الرسيفر ووقته قبل البدء.</p>
-     </div>
-     <button type="button" class="copy" hidden data-copy="install" aria-label="نسخ أمر التثبيت"><span class="default"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>نسخ أمر التثبيت</span><span class="ok" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>تم النسخ</span></button>
-   </div>
-   <div class="console" dir="ltr"><code id="cmd-install" dir="ltr" tabindex="0">(u=https://raw.githubusercontent.com/ZEO9/tuwaiq/main/start; s=$(curl -qfsSL "$u" 2&gt;/dev/null) || s=$(wget -O- "$u") &amp;&amp; sh -c "$s")</code></div>
-   <div class="info">
-     <p><svg class="icon" aria-hidden="true"><use href="#shield"/></svg> <span>يتحقق المشغّل من توقيع الإصدار قبل التثبيت.</span></p>
-     <a href="#advanced">فحص التوافق والخيارات <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-   </div>
-   <noscript>النسخ التلقائي يحتاج إلى جافاسكربت. حدّد نص الأمر وانسخه يدويًا.</noscript>
-  </section>
-  <section class="manage" aria-labelledby="manage">
-   <h2 class="section-title" id="manage">بعد التثبيـت</h2>
-   <p class="maintenance">في إصدار <bdi dir="ltr">1.20261221.68</bdi> تقدر تختار «بدون شفافية» من «خلفية شريط القناة» في إعدادات طويق. تبقى شفافية القوائم كما هي. حسّنّا أيضًا وضوح وصف البرنامج في شاشة التفاصيل.</p>
-   <p class="maintenance">من إصدار <bdi dir="ltr">.56</bdi>، افتح إعدادات طويق واضغط <bdi dir="ltr">INFO</bdi> لفتح مركز الصيانة، ثم الزر الأزرق لضبط تنبيهات التحديث. الفحص يومي افتراضيًا، وتقدر تختار أسبوعي أو يدوي. إذا حان موعد الفحص، يبدأ بعد ٣٠ ثانية من تشغيل الواجهة أو الرجوع من وضع الاستعداد.</p>
-   <p class="maintenance">إذا ظهر لك تنبيه، اضغط الأخضر للتحديث ثم أكّد اختيارك، أو الأصفر للتذكير بعد يوم، أو الأحمر لتخطّي هذا الإصدار. ما يثبّت طويق التحديث تلقائيًا.</p>
-   <div class="trio">
+  <button id="menu-key" type="button" aria-label="القائمة" aria-controls="nav" aria-expanded="false" hidden><svg class="icon" aria-hidden="true"><use href="#menu"/></svg><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+</div></header>
+<main id="main">
+<div class="panorama" aria-hidden="true"><img src="ridge.webp" alt="" fetchpriority="high"><div></div></div>
+<div class="shell">
+<section class="hero" aria-labelledby="heading">
+ <a class="release" href="https://github.com/ZEO9/tuwaiq/releases/tag/v1.20261221.68"><svg class="icon" aria-hidden="true"><use href="#tag"/></svg> الإصدار <bdi dir="ltr">1.20261221.68</bdi></a>
+ <h1 id="heading"><span class="sr">تثبيت طويق</span><svg viewBox="5 -782 4972 1067" aria-hidden="true" focusable="false"><path fill="var(--key)" d="M390 -25V-203C350 -227 290 -265 290 -276C290 -286 339 -287 354 -287C511 -287 603 -170 612 1C547 42 397 82 293 82C172 82 51 44 51 -87C51 -126 61 -181 78 -244H57C35 -182 8 -73 8 20C8 215 128 266 263 266C378 266 499 227 584 168C621 75 638 -6 638 -113C638 -379 534 -451 442 -451C318 -451 253 -322 253 -194C253 -123 273 -53 331 -25ZM599 -605C600 -606 600 -619 599 -620L515 -704L440 -629L365 -704L280 -619V-606L365 -521L440 -596L515 -521ZM331 -25C395 11 491 27 594 27C734 27 885 -2 979 -47C984 -49 998 -56 1002 -58L1049 -184C1064 -224 1071 -265 1070 -306L1093 -362L1005 -487H985L915 -321C957 -288 998 -251 1038 -205C912 -181 787 -157 658 -157C548 -157 445 -171 390 -203H331ZM1065 170C1066 169 1066 156 1065 155L981 71L906 146L831 71L746 156V169L831 254L906 179L981 254ZM1256 -287C1357 -287 1472 -249 1472 -123V13C1422 72 1261 111 1108 118V138L1324 247C1430 118 1506 31 1506 -156C1506 -362 1414 -460 1323 -460C1226 -460 1130 -362 1130 -177C1130 -104 1145 -51 1199 -25H1258V-203C1208 -233 1158 -262 1158 -272C1158 -282 1219 -287 1256 -287ZM1812 -403C1827 -439 1834 -477 1834 -516V-518L1870 -560L1816 -760H1796L1721 -654L1741 -242C1711 -206 1684 -171 1660 -143C1500 -140 1342 -154 1258 -203H1199V-25C1285 23 1420 42 1561 42C1770 42 1993 1 2094 -47C2108 -54 2126 -62 2146 -72L2210 -203C2272 -331 2197 -460 2060 -460C1944 -460 1846 -367 1767 -273L1760 -276ZM1987 -298C2089 -298 2130 -248 2171 -218C2031 -171 1856 -152 1709 -145C1767 -219 1859 -298 1987 -298Z"/><path fill="currentColor" d="M3248 -354H3228L3197 -220C3196 -216 3195 -211 3194 -207C3110 -195 2915 -170 2788 -170C2638 -170 2549 -205 2549 -341C2549 -364 2552 -394 2555 -422H2535C2514 -346 2502 -283 2502 -220C2502 -35 2602 19 2750 19C2877 19 3056 -21 3146 -42L3189 -165C3186 -87 3225 -48 3266 -25H3325V-203C3292 -222 3256 -244 3252 -296ZM3004 -448C3005 -449 3005 -462 3004 -463L2920 -547L2845 -472L2770 -547L2685 -462V-449L2770 -364L2845 -439L2920 -364ZM3266 -25C3318 5 3395 19 3478 19C3583 19 3699 -4 3788 -47C3839 -72 3850 -116 3865 -156C3909 -63 3960 0 4035 0C4067 0 4084 -17 4084 -49V-189C4009 -189 3961 -224 3930 -290H3914L3874 -235C3831 -195 3777 -192 3690 -176C3640 -167 3589 -163 3541 -163C3448 -163 3367 -178 3325 -203H3266ZM4000 170C4001 169 4001 156 4000 155L3916 71L3841 146L3766 71L3681 156V169L3766 254L3841 179L3916 254ZM4085 -189C4053 -189 4036 -172 4036 -140V0C4069 0 4120 -14 4136 -30L4182 -161C4199 -44 4249 0 4325 0C4358 0 4374 -16 4374 -49V-189C4298 -189 4275 -201 4275 -239V-428H4255L4169 -322L4176 -214C4176 -207 4177 -199 4178 -193C4146 -190 4113 -189 4085 -189ZM4277 185C4278 184 4278 169 4277 168L4180 71L4082 169V184L4180 282ZM4374 -189C4342 -189 4326 -173 4326 -141V0C4365 0 4427 -11 4460 -36L4495 -171C4488 -37 4561 0 4643 0C4675 0 4692 -17 4692 -49V-189C4613 -189 4561 -217 4556 -291L4552 -354H4532L4511 -269C4504 -242 4500 -218 4497 -196C4472 -194 4419 -189 4374 -189ZM4675 -518C4676 -519 4676 -532 4675 -533L4591 -617L4516 -542L4441 -617L4356 -532V-519L4441 -434L4516 -509L4591 -434ZM4596 -682C4597 -683 4597 -696 4596 -697L4514 -779L4430 -696V-684L4514 -600ZM4644 0C4715 0 4813 -17 4870 -50L4920 -184C4936 -226 4944 -267 4943 -308L4966 -362L4878 -487H4858L4788 -322C4834 -281 4880 -242 4911 -205C4854 -195 4767 -189 4693 -189C4661 -189 4644 -172 4644 -140ZM4973 -628C4974 -629 4974 -642 4973 -643L4889 -727L4814 -652L4739 -727L4654 -642V-629L4739 -544L4814 -619L4889 -544Z"/></svg></h1>
+ <p>سكن ومزامنة صوت لأجهزة <bdi>Enigma2</bdi></p>
+ <div class="actions"><button type="button" class="copy gold" hidden data-copy="install" aria-label="نسخ أمر التثبيت"><span class="default"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>نسخ أمر التثبيت</span><span class="ok"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>تم النسخ</span></button><button type="button" class="copy ghost" hidden data-copy="update" aria-label="نسخ أمر التحديث"><span class="default"><svg class="icon" aria-hidden="true"><use href="#arrows"/></svg>نسخ أمر التحديث</span><span class="ok"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>تم النسخ</span></button></div>
+ <a class="view" href="#install"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg> عرض الأوامر وخيارات التثبيت <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+</section>
+<section class="promo" id="sync" aria-labelledby="promo-title">
+ <div class="pitch"><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#book"/></svg> دليل مصوّر <i></i> ٨ خطوات</span>
+ <h2 id="promo-title">أوتو تايم شفت</h2>
+ <p>شاهد المباراة بصوت معلّقك المفضّل. تعلّم كيف تضيف محطة من جوالك وتضبط توقيت الصوت مع الصورة.</p>
+ <a class="start" aria-label="ابدأ شرح أوتو تايم شفت" href="sync/">ابدأ الشرح <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+ <div class="art" aria-hidden="true"><img src="sync/wave.svg" alt="" class="wave">
+ <img src="sync/remote.svg" alt="" class="remote">
+ <div class="sample"><div class="panel"><img alt="" width="780" height="216" src="sync/sync_panel.png">
+ <b class="station">التعليق العربي</b><b class="state">تمت المزامنة</b><b class="source">المحطة</b>
+ <span class="dir">تأخير الصورة</span><b class="lag">2.500 ث</b><b class="score" dir="ltr">98 / 98</b>
+ <i class="meter full"></i><span class="caption">عدّل التوقيت بالسهمين بمقدار نصف ثانية</span></div></div></div>
+</section>
+<section id="install" aria-labelledby="install-head">
+ <h2 class="section-title" id="install-head">التثبيت والتحديث</h2>
+ <div class="feature">
+ <div class="lead"><div><h3><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg> التثبيت لأول مرة</h3><p>تأكّد من ضبط وقت الرسيفر وخذ نسخة من إعداداتك. انسخ الأمر والصقه في طرفية الرسيفر بحساب <bdi>root</bdi> عبر <bdi>SSH</bdi> أو <bdi>Telnet</bdi> على شبكة موثوقة.</p></div><button type="button" class="copy gold" hidden data-copy="install" aria-label="نسخ أمر التثبيت"><span class="default"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>نسخ أمر التثبيت</span><span class="ok"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>تم النسخ</span></button></div>
+ <div class="console" dir="ltr"><code id="cmd-install" dir="ltr" tabindex="0">(u=https://raw.githubusercontent.com/ZEO9/tuwaiq/main/start; s=$(curl -qfsSL "$u" 2&gt;/dev/null) || s=$(wget -O- "$u") &amp;&amp; sh -c "$s")</code></div>
+ <div class="info"><p><svg class="icon" aria-hidden="true"><use href="#shield"/></svg> يتحقق المشغّل من توقيع الإصدار قبل التثبيت.</p><a href="#advanced">فحص التوافق وخيارات التثبيت <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></div>
+ </div>
+ <noscript>حدّد الأمر وانسخه يدويًا.</noscript>
+ <div class="trio">
     <article>
       <h3><svg class="icon" aria-hidden="true"><use href="#arrows"/></svg> التحديث</h3>
       <p>يفحص النسخة الحالية ويثبّت إصدارًا أحدث عند توفره. أوقف المزامنة أولًا.</p>
@@ -226,10 +336,10 @@ dialog textarea{display:block;resize:vertical;width:100%;padding:13px;margin:20p
       <div class="bar"><code dir="ltr" id="cmd-remove">tuwaiq remove</code><button type="button" class="copy" hidden data-copy="remove" aria-label="نسخ أمر الإزالة"><span class="default"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>نسخ</span><span class="ok" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>تم النسخ</span></button></div>
     </article>
    </div>
-  </section>
-  <section class="guide" aria-labelledby="help">
-    <h2 class="section-title" id="help">دليل الاستخدام</h2>
-    <details id="advanced">
+</section>
+<section class="guide" aria-labelledby="help">
+ <h2 class="section-title" id="help">الأسئلة الشائعة</h2>
+ <details id="advanced">
       <summary>فحص التوافق وخيارات التثبيت <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
       <p>يفحص هذا الأمر توافق الجهاز دون تركيب طويق أو تغيير القناة. يحتاج إلى <bdi>OpenSSL</bdi> واتصال آمن مع <bdi>GitHub</bdi> وأداة <bdi>curl</bdi> أو <bdi>wget</bdi>. عند استخدام <bdi>BusyBox wget</bdi> وحده تحتاج أيضًا إلى <bdi>Python 3</bdi> مع دعم <bdi>HTTPS</bdi>.</p>
       <div class="console" dir="ltr"><code dir="ltr" id="cmd-check">(u=https://github.com/ZEO9/tuwaiq/raw/main/start;f=$(mktemp)&amp;&amp;trap 'rm "$f"' 0&amp;&amp;([ "$(date +%Y)" -ge 2026 ]&amp;&amp;(curl -qfsSL $u&gt;"$f"||wget -qO "$f" $u)||{ date;echo "Check date/time and network" &gt;&amp;2;exit 1;})&amp;&amp;echo "9632f0828890130157b5a5edb7561f48a0e1ece120dcd1a472c735c6e6f10877  $f"|sha256sum -c -&amp;&amp;sh "$f" --check)</code></div>
@@ -242,10 +352,13 @@ dialog textarea{display:block;resize:vertical;width:100%;padding:13px;margin:20p
        <button type="button" class="copy" hidden data-copy="custom" aria-label="نسخ أمر التثبيت المخصّص"><span class="default"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>نسخ أمر التثبيت المخصّص</span><span class="ok" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>تم النسخ</span></button>
       </div>
     </details>
+    <details><summary>وش الجديد في الإصدار الحالي وكيف أفعل تنبيهات التحديث؟ <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p class="maintenance">في إصدار <bdi dir="ltr">1.20261221.68</bdi> تقدر تختار «بدون شفافية» من «خلفية شريط القناة» في إعدادات طويق. تبقى شفافية القوائم كما هي. حسّنّا أيضًا وضوح وصف البرنامج في شاشة التفاصيل.</p>
+   <p class="maintenance">من إصدار <bdi dir="ltr">.56</bdi>، افتح إعدادات طويق واضغط <bdi dir="ltr">INFO</bdi> لفتح مركز الصيانة، ثم الزر الأزرق لضبط تنبيهات التحديث. الفحص يومي افتراضيًا، وتقدر تختار أسبوعي أو يدوي. إذا حان موعد الفحص، يبدأ بعد ٣٠ ثانية من تشغيل الواجهة أو الرجوع من وضع الاستعداد.</p>
+   <p class="maintenance">إذا ظهر لك تنبيه، اضغط الأخضر للتحديث ثم أكّد اختيارك، أو الأصفر للتذكير بعد يوم، أو الأحمر لتخطّي هذا الإصدار. ما يثبّت طويق التحديث تلقائيًا.</p></details>
     <details>
      <summary>كيف أفعّل طويق وأضبط اللون والصوت؟ <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
      <p>خذ نسخة احتياطية من الإعدادات قبل التثبيت، وأغلق القوائم واترك الواجهة تعمل أثناء التنزيل. اتبع التعليمات في الطرفية. اختر <bdi>Tuwaiq</bdi> من قائمة السكنات وأعد تحميل الواجهة مرة واحدة إن لم يُعد المثبّت تشغيلها.</p>
-     <p>اختر اللغة واللون وشكل القائمة والشريط من إعدادات طويق. قناة الإقلاع تتبع اختيارك من إعدادات الرسيفر. تغيير لون هذه الصفحة يخصّها وحدها. تختلف بعض الميزات حسب الجهاز وصورة النظام. لا تتضمن الحزمة محطات صوتية. على الأجهزة المتوافقة افتح «مزامنة طويق» وأضف قائمتك بالجوال أو عبر <bdi>USB</bdi>.</p>
+     <p>اختر اللغة واللون وشكل القائمة والشريط من إعدادات طويق. قناة الإقلاع تتبع اختيارك من إعدادات الرسيفر. تغيير لون هذه الصفحة يخصّها وحدها. تختلف بعض الميزات حسب الجهاز وصورة النظام. لا تتضمن الحزمة محطات صوتية. على الأجهزة المتوافقة افتح «مزامنة طويق» وأضف قائمتك بالجوال أو عبر <bdi>USB</bdi>. <a href="sync/">شاهد الشرح المصوّر</a>.</p>
     </details>
     <details>
       <summary>عندي إصدار <bdi>1.20261214.7</bdi>، كيف أحدّثه؟ <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
@@ -270,12 +383,11 @@ dialog textarea{display:block;resize:vertical;width:100%;padding:13px;margin:20p
       <summary>كيف أزيل طويق وأحتفظ بإعداداتي؟ <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
       <p>أوقف المزامنة. إذا كان طويق نشطًا فاختر سكنًا آخر للتلفزيون والشاشة الأمامية ثم أعد تحميل الواجهة. شغّل أمر الإزالة، وعند طلب التأكيد اكتب <bdi>REMOVE</bdi>. تبقى الإعدادات والقوائم والنسخ الاحتياطية على الجهاز.</p>
     </details>
-  </section>
-</main>
-<footer class="shell">
-  <span dir="ltr"><svg aria-hidden="true"><use href="#mount"/></svg>TUWAIQ</span>
-  <a href="https://github.com/ZEO9/tuwaiq#readme">الدليل الكامل <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-</footer>
+</section>
+</div></main>
+<footer class="shell"><a class="wordmark" href="./" aria-label="طويق">
+    <svg class="cliff" aria-hidden="true"><use href="#mount"/></svg>
+    <div><svg viewBox="5 -763 2230 1032" aria-hidden="true" focusable="false"><path fill="currentColor" d="M390 -25V-203C350 -227 290 -265 290 -276C290 -286 339 -287 354 -287C511 -287 603 -170 612 1C547 42 397 82 293 82C172 82 51 44 51 -87C51 -126 61 -181 78 -244H57C35 -182 8 -73 8 20C8 215 128 266 263 266C378 266 499 227 584 168C621 75 638 -6 638 -113C638 -379 534 -451 442 -451C318 -451 253 -322 253 -194C253 -123 273 -53 331 -25ZM599 -605C600 -606 600 -619 599 -620L515 -704L440 -629L365 -704L280 -619V-606L365 -521L440 -596L515 -521ZM331 -25C395 11 491 27 594 27C734 27 885 -2 979 -47C984 -49 998 -56 1002 -58L1049 -184C1064 -224 1071 -265 1070 -306L1093 -362L1005 -487H985L915 -321C957 -288 998 -251 1038 -205C912 -181 787 -157 658 -157C548 -157 445 -171 390 -203H331ZM1065 170C1066 169 1066 156 1065 155L981 71L906 146L831 71L746 156V169L831 254L906 179L981 254ZM1256 -287C1357 -287 1472 -249 1472 -123V13C1422 72 1261 111 1108 118V138L1324 247C1430 118 1506 31 1506 -156C1506 -362 1414 -460 1323 -460C1226 -460 1130 -362 1130 -177C1130 -104 1145 -51 1199 -25H1258V-203C1208 -233 1158 -262 1158 -272C1158 -282 1219 -287 1256 -287ZM1812 -403C1827 -439 1834 -477 1834 -516V-518L1870 -560L1816 -760H1796L1721 -654L1741 -242C1711 -206 1684 -171 1660 -143C1500 -140 1342 -154 1258 -203H1199V-25C1285 23 1420 42 1561 42C1770 42 1993 1 2094 -47C2108 -54 2126 -62 2146 -72L2210 -203C2272 -331 2197 -460 2060 -460C1944 -460 1846 -367 1767 -273L1760 -276ZM1987 -298C2089 -298 2130 -248 2171 -218C2031 -171 1856 -152 1709 -145C1767 -219 1859 -298 1987 -298Z"/></svg><span dir="ltr">TUWAIQ</span></div></a><a href="./sync/">دليل المزامنة</a><a href="https://github.com/ZEO9/tuwaiq#readme">المستندات <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><a class="totop" href="#top">للأعلى <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></footer>
 <p class="sr" id="status" role="status" aria-live="polite"></p>
 <dialog aria-labelledby="manual-title">
   <h2 id="manual-title">نسخ يدوي</h2>
@@ -283,12 +395,13 @@ dialog textarea{display:block;resize:vertical;width:100%;padding:13px;margin:20p
   <textarea dir="ltr" aria-label="الأمر" readonly spellcheck="false" rows="5"></textarea>
   <button class="close" type="button">إغلاق</button>
 </dialog>
+
 <script>'use strict';
 (() => {
   const one = s => document.querySelector(s);
   const advanced = one('#advanced');
-  one('a[href="#advanced"]').addEventListener('click', () => { advanced.open = true; });
-  if (location.hash === '#advanced') advanced.open = true;
+  if(advanced) document.querySelectorAll('a[href="#advanced"]').forEach(link=>link.addEventListener('click', () => {advanced.open=true}));
+  if (advanced && location.hash === '#advanced') advanced.open = true;
 
   const themes = document.querySelectorAll('[data-theme]');
   const choose = name => {
@@ -302,6 +415,7 @@ dialog textarea{display:block;resize:vertical;width:100%;padding:13px;margin:20p
   }));
   one('.themes').hidden = false;
 
+  if (!advanced) return;
   const original = one('#cmd-custom').textContent;
   const custom = () => {
     const lite = one('#lite').checked ? ' --lite' : '';
@@ -356,6 +470,19 @@ dialog textarea{display:block;resize:vertical;width:100%;padding:13px;margin:20p
       } catch { manual(code,btn); }
     });
   });
+})();
+(() => {
+ const key=document.getElementById('menu-key'),nav=document.getElementById('nav');
+ const narrow=matchMedia('(max-width:930px)');
+ const open=v=>{nav.classList.toggle('expanded',v);key.setAttribute('aria-expanded',String(v))};
+ function resize(){key.hidden=!narrow.matches;open(false)}
+ resize();document.documentElement.classList.add('js');
+ window.addEventListener('resize',()=>{if(narrow.matches===key.hidden)resize()});
+ key.addEventListener('click',()=>open(!nav.classList.contains('expanded')));
+ document.addEventListener('click',event=>{if (!key.contains(event.target))open(false)});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('expanded')){open(false);key.focus()}});
+ const reveal=()=>{if(!location.hash)return;const dest=document.getElementById(location.hash.slice(1));if(dest&&dest.tagName==='DETAILS')dest.open=true;};
+ window.addEventListener('hashchange',reveal);reveal()
 })();
 </script>
 </body>
