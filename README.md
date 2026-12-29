@@ -16,6 +16,24 @@
 
 يحدّد المثبّت صورة الجهاز ونوع الحزمة ومعمارية المعالج. قد ينزّل المتطلبات من مستودعات الصورة. بعد النجاح اختر **Tuwaiq** من قائمة السكنات ثم أعد تحميل الواجهة مرة واحدة. إذا أبلغك المثبّت أنه طلب تشغيل الواجهة، فلا تعد تحميلها مرة أخرى.
 
+## الجديد في طويق ‎.71
+
+**التايم شفت على OpenBH** في حزمة Full بدقة FHD، يختفي شريط التحكّم الإضافي أثناء المشاهدة العادية. تظل حالة المزامنة ظاهرة في شريط القناة.
+
+- عند الإيقاف المؤقت أو التقديم أو الترجيع، يظهر شريط التحكّم ويختفي بعد ٣ ثوانٍ من آخر استخدام له أو فور استئناف التشغيل.
+- خفّضنا ارتفاعه من ١٥٠ إلى ٩٦ بكسل وتركنا مسافة فوق شريط القناة حتى تبقى معلومات البرنامج واضحة.
+
+تحمل الحزم الأخرى رقم الإصدار نفسه دون تغيير في طريقة عرض التايم شفت.
+
+### What’s new in .71
+
+**Live TV timeshift on OpenBH** now hides the extra controls during normal playback when you use the Full package at FHD resolution. The InfoBar still shows the sync status.
+
+- Pause, rewind or seek to show the controls. They disappear three seconds after your last action or as soon as you resume playback.
+- The controls are now 96 pixels tall, down from 150. A gap above the InfoBar keeps programme details visible.
+
+Other packages share this version number and keep their existing timeshift display.
+
 ## الجديد في طويق ‎.70
 
 - **البلجنات** حسّنا وضوح التحديد وعلامات توسيع الفئات في قوائم التثبيت والحذف والتحديث، وأضفنا دعمًا لمزيد من نوافذ إدارة الحزم.
