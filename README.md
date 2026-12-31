@@ -16,6 +16,18 @@
 
 يحدّد المثبّت صورة الجهاز ونوع الحزمة ومعمارية المعالج. قد ينزّل المتطلبات من مستودعات الصورة. بعد النجاح اختر **Tuwaiq** من قائمة السكنات ثم أعد تحميل الواجهة مرة واحدة. إذا أبلغك المثبّت أنه طلب تشغيل الواجهة، فلا تعد تحميلها مرة أخرى.
 
+## الجديد في طويق ‎.72
+
+- على أجهزة **Vu+ Duo 4K SE** يفصل طويق صوت القناة عند تأخير الصورة حتى تسمع المعلّق وحده. تبقى خياراتك المحفوظة كما هي.
+- تتبع المزامنة القناة المعروضة عند تشغيل أكثر من موالف، وتنتظر استقرار صوت المعلّق لمدة تصل إلى ثانيتين قبل تشغيله. إذا تعذّر تحديد موالف القناة، تظهر رسالة توضّح ذلك.
+- يقلّل طويق تكرار تحميل شعارات القنوات وحسابات عرض النصوص في القوائم ودليل البرامج على الصور المدعومة.
+
+### What’s new in .72
+
+- On Vu+ Duo 4K SE, Sync disconnects the original TV audio during delayed playback so you hear only the selected commentary. Your saved preferences stay in place.
+- Sync follows the displayed channel when several tuners are active and waits up to two seconds for fresh commentary before switching audio.
+- Tuwaiq reduces repeated channel logo lookups and text measurements in supported lists and programme guides.
+
 ## الجديد في طويق ‎.71
 
 **التايم شفت على OpenBH** في حزمة Full بدقة FHD، يختفي شريط التحكّم الإضافي أثناء المشاهدة العادية. تظل حالة المزامنة ظاهرة في شريط القناة.
