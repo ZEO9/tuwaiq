@@ -16,6 +16,20 @@
 
 يحدّد المثبّت صورة الجهاز ونوع الحزمة ومعمارية المعالج. قد ينزّل المتطلبات من مستودعات الصورة. بعد النجاح اختر **Tuwaiq** من قائمة السكنات ثم أعد تحميل الواجهة مرة واحدة. إذا أبلغك المثبّت أنه طلب تشغيل الواجهة، فلا تعد تحميلها مرة أخرى.
 
+## الجديد في طويق ‎.73
+
+- إذا تعذّرت قراءة توقيت صورة البث المباشر، يعيد طويق المحاولة لمدة تصل إلى ثانيتين. يقرأ التوقيت من مسار الصورة الذي تستخدمه القناة المعروضة.
+- على أجهزة **HiSilicon**، يجرّب طويق أيضًا قراءة توقيت الصورة من المعالج إذا أتاحه تعريف الجهاز.
+- يتحقق طويق من أن توقيت الصورة يتقدّم قبل استخدام القراءة البديلة. إذا تعذّر تأكيد التوقيت، يبقى صوت القناة شغّالًا. إعداداتك المحفوظة ما تتغيّر.
+
+إذا ظهر لك **Restart the GUI once** بعد التحديث من الطرفية على **OpenATV**، انتظر حتى ينتهي أي تسجيل أو تايم شفت، ثم اختر **Restart GUI** مرة واحدة.
+
+### What’s new in .73
+
+- If the live picture timestamp is unavailable, Tuwaiq Sync retries for up to two seconds. It can read the timestamp from the decoder already displaying the channel.
+- On **HiSilicon** receivers, Sync can also use the video clock when the driver provides it.
+- Sync checks that the alternative clock is advancing. If it cannot confirm the timing, the channel audio stays on. Your saved settings stay the same.
+
 ## الجديد في طويق ‎.72
 
 - على أجهزة **Vu+ Duo 4K SE** يفصل طويق صوت القناة عند تأخير الصورة حتى تسمع المعلّق وحده. تبقى خياراتك المحفوظة كما هي.
