@@ -16,6 +16,18 @@
 
 يحدّد المثبّت صورة الجهاز ونوع الحزمة ومعمارية المعالج. قد ينزّل المتطلبات من مستودعات الصورة. بعد النجاح اختر **Tuwaiq** من قائمة السكنات ثم أعد تحميل الواجهة مرة واحدة. إذا أبلغك المثبّت أنه طلب تشغيل الواجهة، فلا تعد تحميلها مرة أخرى.
 
+## الجديد في طويق ‎.74
+
+- على أجهزة **HiSilicon** المتوافقة، إذا تعذّرت قراءة توقيت الصورة مباشرةً، يعطي طويق الأولوية لساعة العرض في المعالج بعد التأكد من تقدّم الصورة. يساعد هذا التغيير عند توقّف المزامنة برسالة **Live DVB decoder clock unavailable**.
+- إذا كنت تستخدم **TSDelay**، يبقى ترتيب مصادر التوقيت كما كان. إعداداتك المحفوظة ما تتغيّر.
+
+إذا ظهر لك **Restart the GUI once** بعد التحديث من الطرفية على **OpenATV**، انتظر حتى ينتهي أي تسجيل أو تايم شفت، ثم اختر **Restart GUI** مرة واحدة.
+
+### What’s new in .74
+
+- On compatible **HiSilicon** receivers, if direct timing reads fail, Tuwaiq Sync now checks that the display clock is advancing and gives it priority. This can help when sync stops with **Live DVB decoder clock unavailable**.
+- With **TSDelay** active, Sync keeps the previous clock order. Your saved settings stay the same.
+
 ## الجديد في طويق ‎.73
 
 - إذا تعذّرت قراءة توقيت صورة البث المباشر، يعيد طويق المحاولة لمدة تصل إلى ثانيتين. يقرأ التوقيت من مسار الصورة الذي تستخدمه القناة المعروضة.
